@@ -175,7 +175,6 @@
     }
     .field textarea { min-height: 72px; resize: vertical; }
 
-    /* Stack inputs vertically on small phones, 2-column on wider screens */
     .row2 {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -275,7 +274,7 @@
     }
     .pp-item img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Kankotri Gallery & 3D Stage - Wrap cleanly on mobile */
+    /* Kankotri Gallery & 3D Stage */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -393,6 +392,35 @@
     }
     .install-banner button { background: #fff; color: #000; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .hidden { display: none !important; }
+
+    /* Clean B&W Razorpay-Compliant Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 960px;
+      margin: 18px auto 12px;
+      padding: 16px 14px;
+      background: #fff;
+      border-top: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #4b5563;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: #111827;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+    .footer-meta { font-size: 11px; color: #6b7280; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -605,10 +633,24 @@
         </div>
       </div>
     </section>
+
+    <!-- Razorpay KYC Compliance Footer -->
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="./contact.html">Contact Us</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Conditions</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="./shipping.html">Digital Delivery</a>
+      </div>
+      <div class="footer-meta">
+        © 2026 Smart Seva Hub • Surat, Gujarat, India<br>
+        Instant Digital Document Tools (₹19 – ₹299) • Secure UPI Payments
+      </div>
+    </footer>
   </main>
 
   <script>
-    // PWA Service Worker & Install Prompt
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -626,7 +668,6 @@
       document.getElementById('installBanner').style.display = 'none';
     });
 
-    // State
     let lang = 'gu';
     let currentFilter = 'all';
     let unlocked = { biodata: false, passport: false, kankotri: false, doc: false, resume: false };
@@ -830,7 +871,6 @@
       a.click();
     }
 
-    // Init
     renderBio();
     renderPassport();
     filterTpl('all');

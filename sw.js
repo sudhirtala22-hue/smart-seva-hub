@@ -1,10 +1,15 @@
-const CACHE_NAME = 'smart-seva-hub-v2';
+const CACHE_NAME = 'smart-seva-hub-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './contact.html',
+  './privacy.html',
+  './terms.html',
+  './refund.html',
+  './shipping.html'
 ];
 
 self.addEventListener('install', (event) => {

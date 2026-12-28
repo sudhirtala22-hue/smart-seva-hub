@@ -20,32 +20,45 @@
       --text: #111827;
       --muted: #6b7280;
       --accent: #4f46e5;
-      --accent-dark: #3730a3;
       --black: #000000;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
       background: #f3f4f6;
       color: var(--text);
       min-height: 100vh;
     }
-    /* Top Colorful Header Only */
+
+    /* Top Colorful Header Only - Strictly 100% Mobile Fit */
     .topbar {
+      width: 100%;
+      max-width: 100%;
       background: linear-gradient(135deg, #4f46e5, #7c3aed);
       color: #fff;
-      padding: 12px 16px;
+      padding: 10px 12px;
       position: sticky;
       top: 0;
       z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       box-shadow: 0 2px 10px rgba(79,70,229,0.25);
     }
-    .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
-    .brand p { font-size: 11px; opacity: 0.9; }
+    .brand { min-width: 0; flex: 1; }
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.2; }
+    .brand p { font-size: 11px; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lang-switch {
+      flex-shrink: 0;
       display: flex;
       background: rgba(255,255,255,0.18);
       border-radius: 999px;
@@ -56,23 +69,33 @@
       border: none;
       background: transparent;
       color: #fff;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
     }
     .lang-btn.active { background: #fff; color: var(--accent); }
 
-    /* Clean B&W Container */
-    .container { max-width: 960px; margin: 0 auto; padding: 12px; }
+    /* Clean B&W Mobile-First Container */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px;
+      overflow-x: hidden;
+    }
+
     .tabs {
+      width: 100%;
+      max-width: 100%;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       padding-bottom: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
@@ -81,50 +104,97 @@
       background: #fff;
       color: #111;
       border: 1.5px solid #d1d5db;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
       transition: all 0.15s;
     }
     .tab.active { background: #000; color: #fff; border-color: #000; }
 
-    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 820px) { .grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+    /* Strictly Prevent Grid Child Blowout with minmax(0, 1fr) */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+    @media (min-width: 820px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
 
     .card {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
       background: #fff;
       border: 1.5px solid #e5e7eb;
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
+      overflow: hidden;
     }
-    .card-title { font-size: 16px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .price-badge { background: #000; color: #fff; font-size: 12px; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .price-badge {
+      background: #000;
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
 
-    .field { margin-bottom: 10px; }
+    .field { width: 100%; min-width: 0; margin-bottom: 10px; }
     .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #374151; }
     .field input, .field select, .field textarea {
       width: 100%;
-      padding: 9px 11px;
+      max-width: 100%;
+      min-width: 0;
+      padding: 9px 10px;
       border: 1.5px solid #d1d5db;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 14px;
       font-family: inherit;
       background: #fff;
       color: #111;
     }
-    .field textarea { min-height: 70px; resize: vertical; }
-    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field textarea { min-height: 72px; resize: vertical; }
+
+    /* Stack inputs vertically on small phones, 2-column on wider screens */
+    .row2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    @media (min-width: 480px) {
+      .row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
 
     /* Preview & Watermark */
     .preview-wrap {
       position: relative;
+      width: 100%;
+      max-width: 100%;
       background: #f9fafb;
       border: 1.5px dashed #cbd5e1;
       border-radius: 12px;
-      padding: 12px;
+      padding: 8px;
       overflow: hidden;
     }
     .watermark-overlay {
@@ -139,20 +209,20 @@
     }
     .watermark-text {
       transform: rotate(-30deg);
-      font-size: 28px;
+      font-size: clamp(16px, 5vw, 24px);
       font-weight: 800;
       color: rgba(0,0,0,0.16);
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       text-align: center;
       white-space: nowrap;
       user-select: none;
     }
     .unlocked .watermark-overlay { display: none; }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; width: 100%; }
     .btn {
-      flex: 1 1 auto;
-      padding: 10px 14px;
+      flex: 1 1 130px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1.5px solid #000;
       font-size: 13px;
@@ -167,25 +237,29 @@
 
     /* Biodata Sheet */
     .biodata-doc {
+      width: 100%;
       background: #fff;
-      padding: 20px;
-      border: 6px double #b45309;
+      padding: 14px;
+      border: 5px double #b45309;
       color: #111;
       font-size: 13px;
+      overflow-wrap: break-word;
     }
     .biodata-doc.classic { border: 4px solid #111; }
-    .biodata-doc.maroon { border: 6px double #881337; background: #fffbfb; }
-    .biodata-head { text-align: center; border-bottom: 1.5px solid #d1d5db; padding-bottom: 10px; margin-bottom: 12px; }
-    .biodata-photo { width: 84px; height: 104px; object-fit: cover; border: 2px solid #b45309; border-radius: 6px; float: right; margin-left: 12px; }
-    .kv { display: flex; margin-bottom: 5px; }
-    .kv b { width: 115px; flex-shrink: 0; }
+    .biodata-doc.maroon { border: 5px double #881337; background: #fffbfb; }
+    .biodata-head { text-align: center; border-bottom: 1.5px solid #d1d5db; padding-bottom: 8px; margin-bottom: 10px; }
+    .biodata-photo { width: 74px; height: 92px; object-fit: cover; border: 2px solid #b45309; border-radius: 6px; float: right; margin: 0 0 8px 10px; }
+    .kv { display: flex; flex-wrap: wrap; margin-bottom: 5px; gap: 4px; }
+    .kv b { min-width: 96px; flex-shrink: 0; }
+    .kv span { flex: 1; min-width: 120px; }
 
     /* Passport Sheet */
     .pp-sheet {
+      width: 100%;
       background: #fff;
-      padding: 12px;
+      padding: 10px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       border: 1px solid #d1d5db;
     }
@@ -196,69 +270,128 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      font-size: 10px;
-      color: #fff;
+      font-size: 9px;
+      color: #6b7280;
     }
     .pp-item img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Kankotri Gallery & 3D Stage */
-    .filter-row { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
+    /* Kankotri Gallery & 3D Stage - Wrap cleanly on mobile */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
     .f-btn {
-      padding: 5px 10px; border-radius: 999px; border: 1px solid #d1d5db;
-      background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
     }
     .f-btn.active { background: #000; color: #fff; border-color: #000; }
-    .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; max-height: 220px; overflow-y: auto; }
+
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+      max-height: 230px;
+      overflow-y: auto;
+      width: 100%;
+    }
     .tpl-card {
-      border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 8px; cursor: pointer; font-size: 12px;
+      min-width: 0;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+      font-size: 11.5px;
+      line-height: 1.3;
+      overflow: hidden;
     }
     .tpl-card.active { border-color: #000; background: #f3f4f6; }
-    .tpl-swatch { height: 28px; border-radius: 6px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; }
+    .tpl-swatch {
+      height: 26px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
 
     /* 3D Kankotri Stage */
     .stage-3d {
+      width: 100%;
       perspective: 1000px;
-      min-height: 360px;
+      min-height: 340px;
       position: relative;
       border-radius: 12px;
       overflow: hidden;
     }
     .k-card {
-      padding: 22px 16px;
+      width: 100%;
+      padding: 20px 14px;
       text-align: center;
       border-radius: 12px;
-      min-height: 360px;
+      min-height: 340px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       border: 4px double #d4af37;
+      overflow-wrap: break-word;
     }
     .door-wrap { position: absolute; inset: 0; display: flex; z-index: 10; pointer-events: none; }
     .door-left, .door-right {
       width: 50%; height: 100%; background: linear-gradient(135deg, #581c1c, #2b0a0a);
       border: 2px solid #d4af37; transition: transform 1.2s ease-in-out;
-      display: flex; align-items: center; justify-content: center; color: #facc15; font-size: 24px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; color: #facc15; font-size: 22px; font-weight: 800;
     }
     .stage-3d.open .door-left { transform: translateX(-100%) rotateY(-35deg); }
     .stage-3d.open .door-right { transform: translateX(100%) rotateY(35deg); }
+
+    .book-cover {
+      position: absolute; inset: 0; background: linear-gradient(135deg, #3b0764, #581c87);
+      border: 3px solid #facc15; z-index: 10; transform-origin: left center;
+      transition: transform 1.2s ease-in-out; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fde047; font-size: 18px; font-weight: 800; text-align: center; padding: 16px;
+    }
+    .stage-3d.open .book-cover { transform: rotateY(-120deg); opacity: 0; }
 
     .scroll-curtain {
       position: absolute; inset: 0; background: linear-gradient(180deg, #78350f, #451a03);
       border-bottom: 8px solid #d4af37; z-index: 10; transition: transform 1.2s ease-in-out;
       display: flex; align-items: center; justify-content: center; color: #fde68a; font-weight: 800;
+      text-align: center; padding: 16px; pointer-events: none;
     }
     .stage-3d.open .scroll-curtain { transform: translateY(-100%); }
 
     /* Document & Resume */
-    .a4-doc { background: #fff; padding: 20px; border: 1px solid #d1d5db; font-size: 13px; line-height: 1.6; }
-    .resume-doc h2 { font-size: 20px; border-bottom: 2px solid #111; padding-bottom: 4px; margin-bottom: 6px; }
-    .resume-doc h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 2px; }
+    .a4-doc {
+      width: 100%;
+      background: #fff;
+      padding: 14px;
+      border: 1px solid #d1d5db;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+    .resume-doc h2 { font-size: 18px; border-bottom: 2px solid #111; padding-bottom: 4px; margin-bottom: 6px; }
+    .resume-doc h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 2px; }
 
     .install-banner {
-      display: none; background: #111; color: #fff; padding: 10px 14px; border-radius: 12px;
-      margin-bottom: 12px; align-items: center; justify-content: space-between; font-size: 13px;
+      display: none; background: #111; color: #fff; padding: 10px 12px; border-radius: 12px;
+      margin-bottom: 10px; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px;
     }
-    .install-banner button { background: #fff; color: #000; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .install-banner button { background: #fff; color: #000; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -276,7 +409,7 @@
 
   <main class="container">
     <div class="install-banner" id="installBanner">
-      <span id="t-install-msg">📱 આ એપને તમારા ફોનમાં ઇન્સ્ટોલ કરો</span>
+      <span id="t-install-msg">📱 આ એપને ફોનમાં ઇન્સ્ટોલ કરો</span>
       <button id="installBtn">Install</button>
     </div>
 
@@ -396,13 +529,11 @@
       <div class="card">
         <div class="card-title">
           <span>લાઇવ પ્રીવ્યુ</span>
-          <div>
-            <button class="f-btn" onclick="toggle3D()">▶ લાઇવ ચલાવો / ખોલો</button>
-          </div>
+          <button class="f-btn active" onclick="toggle3D()">▶ લાઇવ ચલાવો / ખોલો</button>
         </div>
         <div class="preview-wrap" id="wrap-kankotri">
           <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
-          <div class="stage-3d" id="stage-3d">
+          <div class="stage-3d" id="stage-3d" onclick="toggle3D()">
             <div id="k-overlay-3d"></div>
             <div class="k-card" id="out-kankotri"></div>
           </div>
@@ -497,6 +628,7 @@
 
     // State
     let lang = 'gu';
+    let currentFilter = 'all';
     let unlocked = { biodata: false, passport: false, kankotri: false, doc: false, resume: false };
     let bioPhoto = '';
     let ppPhoto = '';
@@ -512,7 +644,7 @@
       { id: 8, cat: 'premium', name: 'આઇવરી રોઝ ગોલ્ડ', price: 129, bg: 'linear-gradient(135deg,#fff1f2,#ffe4e6)', color: '#881337', mode: 'flat' },
       { id: 9, cat: 'premium', name: 'રોયલ નેવી મહેફિલ', price: 149, bg: 'linear-gradient(135deg,#0f172a,#1e3a8a)', color: '#fde047', mode: 'flat' },
       { id: 10, cat: 'live3d', name: '📜 3D શાહી ફરમાન', price: 199, bg: 'linear-gradient(135deg,#451a03,#78350f)', color: '#fef08a', mode: 'scroll' },
-      { id: 11, cat: 'live3d', name: '📖 3D શાહી બુક', price: 249, bg: 'linear-gradient(135deg,#3b0764,#6b21a8)', color: '#fef08a', mode: 'doors' },
+      { id: 11, cat: 'live3d', name: '📖 3D શાહી બુક', price: 249, bg: 'linear-gradient(135deg,#3b0764,#6b21a8)', color: '#fef08a', mode: 'book' },
       { id: 12, cat: 'live3d', name: '🚪 3D શાહી દરવાજા', price: 299, bg: 'linear-gradient(135deg,#4c0519,#7f1d1d)', color: '#fde047', mode: 'doors' }
     ];
     let currentTpl = TEMPLATES[11];
@@ -552,7 +684,7 @@
       const el = document.getElementById('out-biodata');
       el.className = 'biodata-doc ' + st;
       el.innerHTML = `
-        <div class="biodata-head"><b>॥ શ્રી ગણેશાય નમઃ ॥</b><br><span style="font-size:17px;font-weight:800">લગ્ન બાયોડેટા (BIODATA)</span></div>
+        <div class="biodata-head"><b>॥ શ્રી ગણેશાય નમઃ ॥</b><br><span style="font-size:16px;font-weight:800">લગ્ન બાયોડેટા (BIODATA)</span></div>
         ${bioPhoto ? `<img src="${bioPhoto}" class="biodata-photo" />` : ''}
         <div class="kv"><b>નામ:</b><span>${document.getElementById('b-name').value}</span></div>
         <div class="kv"><b>જન્મ તારીખ:</b><span>${document.getElementById('b-dob').value}</span></div>
@@ -572,14 +704,17 @@
       const el = document.getElementById('out-passport');
       let html = '';
       for (let i = 0; i < count; i++) {
-        html += `<div class="pp-item" style="background:${bg}">${ppPhoto ? `<img src="${ppPhoto}" />` : '<span style="color:#6b7280">PHOTO</span>'}</div>`;
+        html += `<div class="pp-item" style="background:${bg}">${ppPhoto ? `<img src="${ppPhoto}" />` : '<span>PHOTO</span>'}</div>`;
       }
       el.innerHTML = html;
     }
 
     function filterTpl(cat, btn) {
-      document.querySelectorAll('.filter-row .f-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      currentFilter = cat;
+      if (btn) {
+        document.querySelectorAll('.filter-row .f-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
       const grid = document.getElementById('tpl-grid');
       const list = cat === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.cat === cat);
       grid.innerHTML = list.map(t => `
@@ -595,7 +730,7 @@
       document.getElementById('k-price-badge').textContent = '₹' + currentTpl.price;
       document.getElementById('k-pay-btn').textContent = `✅ Demo UPI Pay (₹${currentTpl.price} અનલોક)`;
       document.getElementById('stage-3d').classList.remove('open');
-      filterTpl('all');
+      filterTpl(currentFilter);
       renderKankotri();
     }
 
@@ -605,17 +740,19 @@
       card.style.color = currentTpl.color;
       card.innerHTML = `
         <div style="font-size:13px;opacity:0.9;margin-bottom:8px">${document.getElementById('k-title').value}</div>
-        <div style="font-size:24px;font-weight:800;margin-bottom:10px">${document.getElementById('k-names').value}</div>
+        <div style="font-size:22px;font-weight:800;margin-bottom:10px">${document.getElementById('k-names').value}</div>
         <div style="font-size:13px;line-height:1.6;margin-bottom:14px">${document.getElementById('k-msg').value}</div>
-        <div style="font-size:13px;font-weight:700;border-top:1px solid currentColor;padding-top:10px">
+        <div style="font-size:12.5px;font-weight:700;border-top:1px solid currentColor;padding-top:10px">
           📅 ${document.getElementById('k-date').value}<br>📍 ${document.getElementById('k-venue').value}
         </div>
       `;
       const ov = document.getElementById('k-overlay-3d');
       if (currentTpl.mode === 'doors') {
         ov.innerHTML = '<div class="door-wrap"><div class="door-left">શુભ</div><div class="door-right">લાભ</div></div>';
+      } else if (currentTpl.mode === 'book') {
+        ov.innerHTML = '<div class="book-cover">📖<br>શાહી કંકોત્રી<br><span style="font-size:12px;font-weight:500;margin-top:6px">ખોલવા માટે ટચ કરો</span></div>';
       } else if (currentTpl.mode === 'scroll') {
-        ov.innerHTML = '<div class="scroll-curtain">📜 શાહી ફરમાન ખોલવા ક્લિક કરો</div>';
+        ov.innerHTML = '<div class="scroll-curtain">📜 શાહી ફરમાન ખોલવા ટચ કરો</div>';
       } else {
         ov.innerHTML = '';
       }

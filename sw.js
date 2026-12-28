@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smart-seva-hub-v4';
+const CACHE_NAME = 'smart-seva-hub-v5';
 const ASSETS = [
   './',
   './index.html',

@@ -15,12 +15,10 @@
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f8f9fa;
       --border: #e5e7eb;
       --text: #111827;
       --muted: #6b7280;
       --accent: #4f46e5;
-      --black: #000000;
     }
     *, *::before, *::after {
       box-sizing: border-box;
@@ -78,12 +76,20 @@
     }
     .lang-btn.active { background: #fff; color: var(--accent); }
 
-    /* Lifetime Pass Promo Bar (B&W minimal style) */
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 10px;
+      overflow-x: hidden;
+    }
+
+    /* Lifetime Pass Promo Bar */
     .lifetime-strip {
       width: 100%;
       background: #111827;
       color: #fff;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       margin-bottom: 10px;
       display: flex;
@@ -105,17 +111,7 @@
       font-family: inherit;
       flex-shrink: 0;
     }
-    .lifetime-strip.active-pass {
-      background: #15803d;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 10px;
-      overflow-x: hidden;
-    }
+    .lifetime-strip.active-pass { background: #15803d; }
 
     .tabs {
       width: 100%;
@@ -192,7 +188,7 @@
     .subtabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      gap: 5px;
       background: #f3f4f6;
       padding: 4px;
       border-radius: 10px;
@@ -201,19 +197,16 @@
     .subtab {
       border: none;
       background: transparent;
-      padding: 8px 6px;
+      padding: 8px 4px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #4b5563;
       cursor: pointer;
       font-family: inherit;
       text-align: center;
     }
-    .subtab.active {
-      background: #000;
-      color: #fff;
-    }
+    .subtab.active { background: #000; color: #fff; }
 
     .sec-head {
       font-size: 12.5px;
@@ -224,8 +217,10 @@
       border-radius: 8px;
       margin: 12px 0 8px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
 
     .field { width: 100%; min-width: 0; margin-bottom: 9px; }
@@ -239,7 +234,7 @@
       color: #374151;
     }
     .input-wrap { display: flex; gap: 5px; width: 100%; }
-    .field input[type="text"], .field input[type="file"], .field select, .field textarea {
+    .field input[type="text"], .field input[type="url"], .field input[type="file"], .field select, .field textarea {
       width: 100%;
       max-width: 100%;
       min-width: 0;
@@ -277,14 +272,13 @@
       .row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     }
 
-    /* Swatch & Option Chips */
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .chip {
       padding: 6px 10px;
       border-radius: 8px;
       border: 1.5px solid #d1d5db;
       background: #fff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -298,7 +292,6 @@
     }
     .cdot.active { border-color: #000; transform: scale(1.15); box-shadow: 0 0 0 2px #fff inset; }
 
-    /* Biodata Template Picker Grid */
     .bio-tpl-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -312,7 +305,6 @@
       padding: 7px;
       cursor: pointer;
       background: #fff;
-      transition: all 0.15s;
     }
     .bio-tpl-card.active {
       border-color: #000;
@@ -320,7 +312,7 @@
       box-shadow: 0 0 0 1px #000;
     }
     .bio-tpl-preview {
-      height: 44px;
+      height: 40px;
       border-radius: 7px;
       margin-bottom: 5px;
       display: flex;
@@ -328,12 +320,9 @@
       justify-content: center;
       font-size: 11px;
       font-weight: 800;
-      position: relative;
-      overflow: hidden;
     }
     .bio-tpl-name { font-size: 11.5px; font-weight: 700; color: #111; line-height: 1.25; }
 
-    /* Custom Field Row */
     .custom-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 34px;
@@ -370,7 +359,7 @@
     }
     .watermark-text {
       transform: rotate(-28deg);
-      font-size: clamp(16px, 5vw, 23px);
+      font-size: clamp(15px, 4.8vw, 22px);
       font-weight: 800;
       color: rgba(120,120,120,0.24);
       letter-spacing: 2px;
@@ -380,100 +369,140 @@
     }
     .unlocked .watermark-overlay { display: none; }
 
-    /* ========== PREMIUM BIODATA CANVAS DOCUMENT ========== */
+    /* Shared Ornamental SVGs */
+    .corner-svg { position: absolute; width: 42px; height: 42px; pointer-events: none; z-index: 3; }
+    .c-tl { top: 6px; left: 6px; }
+    .c-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .c-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .c-br { bottom: 6px; right: 6px; transform: scale(-1); }
+    .toran-bar { width: 100%; height: 22px; margin-bottom: 6px; display: block; }
+
+    /* BIODATA STUDIO CANVAS */
     .bio-studio-doc {
       width: 100%;
       position: relative;
-      padding: 18px 16px;
+      padding: 16px 14px;
       border-radius: 4px;
       overflow: hidden;
       line-height: 1.5;
       word-break: break-word;
       box-shadow: 0 4px 16px rgba(0,0,0,0.12);
     }
-    .bio-inner-frame {
-      position: relative;
-      z-index: 2;
-      padding: 14px 12px;
-    }
-    .corner-svg {
-      position: absolute;
-      width: 44px;
-      height: 44px;
-      pointer-events: none;
-      z-index: 3;
-    }
-    .c-tl { top: 6px; left: 6px; }
-    .c-tr { top: 6px; right: 6px; transform: scaleX(-1); }
-    .c-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
-    .c-br { bottom: 6px; right: 6px; transform: scale(-1); }
-
-    .toran-bar {
-      width: 100%;
-      height: 22px;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .bio-top-header {
-      text-align: center;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1.5px solid currentColor;
-    }
+    .bio-inner-frame { position: relative; z-index: 2; padding: 12px 10px; }
+    .bio-top-header { text-align: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1.5px solid currentColor; }
     .bio-symbol-wrap { margin-bottom: 4px; display: flex; justify-content: center; align-items: center; }
-    .bio-mantra { font-size: 0.92em; font-weight: 700; letter-spacing: 0.4px; opacity: 0.95; }
-    .bio-main-title { font-size: 1.38em; font-weight: 800; letter-spacing: 0.8px; margin-top: 2px; }
-
-    .bio-hero-row {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      margin-bottom: 10px;
-    }
+    .bio-mantra { font-size: 0.92em; font-weight: 700; opacity: 0.95; }
+    .bio-main-title { font-size: 1.35em; font-weight: 800; letter-spacing: 0.6px; margin-top: 2px; }
+    .bio-hero-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
     .bio-hero-info { flex: 1; min-width: 0; }
-    .bio-photo-box {
-      width: 86px;
-      height: 108px;
-      flex-shrink: 0;
-      overflow: hidden;
-      position: relative;
-      background: rgba(255,255,255,0.2);
-    }
-    .bio-photo-box.shape-circle { width: 92px; height: 92px; border-radius: 50%; }
+    .bio-photo-box { width: 84px; height: 104px; flex-shrink: 0; overflow: hidden; background: rgba(255,255,255,0.2); }
+    .bio-photo-box.shape-circle { width: 88px; height: 88px; border-radius: 50%; }
     .bio-photo-box.shape-rounded { border-radius: 12px; }
     .bio-photo-box.shape-arch { border-radius: 50px 50px 8px 8px; }
     .bio-photo-box.shape-square { border-radius: 2px; }
-    .bio-photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .bio-sec-title {
-      font-size: 1.02em;
-      font-weight: 800;
-      margin: 10px 0 6px;
-      padding: 3px 8px;
-      border-radius: 4px;
-      display: inline-block;
-      letter-spacing: 0.3px;
-    }
-    .bio-kv {
-      display: flex;
-      align-items: baseline;
-      margin-bottom: 4px;
-      gap: 6px;
-    }
-    .bio-k {
-      width: 38%;
-      min-width: 92px;
-      max-width: 135px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
+    .bio-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bio-sec-title { font-size: 1em; font-weight: 800; margin: 9px 0 5px; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+    .bio-kv { display: flex; align-items: baseline; margin-bottom: 4px; gap: 5px; }
+    .bio-k { width: 38%; min-width: 88px; max-width: 130px; font-weight: 700; flex-shrink: 0; }
     .bio-colon { font-weight: 700; flex-shrink: 0; }
     .bio-v { flex: 1; min-width: 0; }
+
+    /* PASSPORT STUDIO */
+    .pp-sheet {
+      width: 100%;
+      background: #fff;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      border: 1px solid #d1d5db;
+    }
+    .pp-item {
+      aspect-ratio: 35 / 45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 9px;
+      color: #6b7280;
+    }
+    .pp-item.cutline { border: 1px dashed #9ca3af; }
+    .pp-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* KANKOTRI STUDIO */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; width: 100%; }
+    .f-btn {
+      padding: 6px 10px; border-radius: 999px; border: 1px solid #d1d5db;
+      background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit;
+    }
+    .f-btn.active { background: #000; color: #fff; border-color: #000; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; max-height: 220px; overflow-y: auto; width: 100%; }
+    .tpl-card { min-width: 0; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 7px; cursor: pointer; font-size: 11.5px; line-height: 1.25; }
+    .tpl-card.active { border-color: #000; background: #f3f4f6; box-shadow: 0 0 0 1px #000; }
+    .tpl-swatch { height: 26px; border-radius: 6px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+
+    .stage-3d { width: 100%; perspective: 1200px; min-height: 410px; position: relative; border-radius: 12px; overflow: hidden; cursor: pointer; }
+    .k-card {
+      width: 100%; padding: 20px 14px; text-align: center; border-radius: 12px; min-height: 410px;
+      display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;
+      border: 5px double #d4af37; word-break: break-word;
+    }
+    .k-photo-wrap {
+      width: 96px; height: 112px; margin: 6px auto 10px; overflow: hidden; border: 2.5px solid #d4af37;
+    }
+    .k-photo-wrap.shape-circle { width: 98px; height: 98px; border-radius: 50%; }
+    .k-photo-wrap.shape-arch { border-radius: 50px 50px 8px 8px; }
+    .k-photo-wrap.shape-rounded { border-radius: 12px; }
+    .k-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .k-events-box {
+      margin: 10px 0; padding: 8px 10px; border-radius: 8px;
+      background: rgba(0,0,0,0.12); border: 1px solid currentColor; text-align: left; font-size: 12px;
+    }
+    .k-event-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed rgba(255,255,255,0.25); }
+    .k-event-row:last-child { border-bottom: none; }
+    .k-map-pill {
+      display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.18); border: 1px solid currentColor; color: inherit;
+      text-decoration: none; font-size: 11.5px; font-weight: 700;
+    }
+
+    .door-wrap { position: absolute; inset: 0; display: flex; z-index: 12; pointer-events: none; }
+    .door-left, .door-right {
+      width: 50%; height: 100%; background: linear-gradient(135deg, #581c1c, #2b0a0a);
+      border: 2px solid #d4af37; transition: transform 1.2s ease-in-out;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #facc15; font-size: 22px; font-weight: 800;
+    }
+    .stage-3d.open .door-left { transform: translateX(-100%) rotateY(-38deg); }
+    .stage-3d.open .door-right { transform: translateX(100%) rotateY(38deg); }
+
+    .book-cover {
+      position: absolute; inset: 0; background: linear-gradient(135deg, #3b0764, #581c87);
+      border: 4px double #facc15; z-index: 12; transform-origin: left center;
+      transition: transform 1.2s ease-in-out, opacity 1.1s ease; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fde047; font-size: 19px; font-weight: 800; text-align: center; padding: 18px;
+    }
+    .stage-3d.open .book-cover { transform: rotateY(-125deg); opacity: 0; }
+
+    .scroll-curtain {
+      position: absolute; inset: 0; background: linear-gradient(180deg, #78350f, #451a03);
+      border-bottom: 10px solid #d4af37; z-index: 12; transition: transform 1.2s ease-in-out;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fde68a; font-weight: 800; text-align: center; padding: 18px; pointer-events: none;
+    }
+    .stage-3d.open .scroll-curtain { transform: translateY(-100%); }
+
+    /* Doc & Resume Studio */
+    .a4-doc { width: 100%; background: #fff; padding: 16px; border: 1px solid #d1d5db; font-size: 13px; line-height: 1.65; overflow-wrap: break-word; }
+    .resume-classic h2 { font-size: 20px; border-bottom: 2px solid #111; padding-bottom: 4px; margin-bottom: 6px; }
+    .resume-classic h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 2px; }
+    .resume-modern { border-left: 6px solid #111827; padding-left: 14px; }
+    .resume-modern h2 { font-size: 21px; color: #111827; margin-bottom: 2px; }
+    .resume-modern h4 { font-size: 12px; background: #f3f4f6; padding: 3px 8px; border-radius: 4px; margin: 10px 0 5px; display: inline-block; text-transform: uppercase; }
+    .resume-minimal h2 { font-size: 20px; text-align: center; letter-spacing: 1px; }
+    .resume-minimal .r-sub { text-align: center; }
+    .resume-minimal h4 { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-top: 12px; border-bottom: 1px solid #111; padding-bottom: 2px; }
 
     /* Buttons */
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; width: 100%; }
@@ -493,55 +522,6 @@
     .btn-green { background: #16a34a; color: #fff; border-color: #16a34a; }
     .btn-indigo { background: #4f46e5; color: #fff; border-color: #4f46e5; }
 
-    /* Passport Sheet */
-    .pp-sheet {
-      width: 100%;
-      background: #fff;
-      padding: 10px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      border: 1px solid #d1d5db;
-    }
-    .pp-item {
-      aspect-ratio: 35 / 45;
-      border: 1px dashed #9ca3af;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-size: 9px;
-      color: #6b7280;
-    }
-    .pp-item img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Kankotri */
-    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; width: 100%; }
-    .f-btn {
-      padding: 6px 10px; border-radius: 999px; border: 1px solid #d1d5db;
-      background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit;
-    }
-    .f-btn.active { background: #000; color: #fff; border-color: #000; }
-    .tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; max-height: 220px; overflow-y: auto; width: 100%; }
-    .tpl-card { min-width: 0; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 8px; cursor: pointer; font-size: 11.5px; line-height: 1.3; }
-    .tpl-card.active { border-color: #000; background: #f3f4f6; }
-    .tpl-swatch { height: 26px; border-radius: 6px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
-    .stage-3d { width: 100%; perspective: 1000px; min-height: 340px; position: relative; border-radius: 12px; overflow: hidden; }
-    .k-card { width: 100%; padding: 20px 14px; text-align: center; border-radius: 12px; min-height: 340px; display: flex; flex-direction: column; justify-content: center; border: 4px double #d4af37; }
-    .door-wrap { position: absolute; inset: 0; display: flex; z-index: 10; pointer-events: none; }
-    .door-left, .door-right { width: 50%; height: 100%; background: linear-gradient(135deg, #581c1c, #2b0a0a); border: 2px solid #d4af37; transition: transform 1.2s ease-in-out; display: flex; align-items: center; justify-content: center; color: #facc15; font-size: 22px; font-weight: 800; }
-    .stage-3d.open .door-left { transform: translateX(-100%) rotateY(-35deg); }
-    .stage-3d.open .door-right { transform: translateX(100%) rotateY(35deg); }
-    .book-cover { position: absolute; inset: 0; background: linear-gradient(135deg, #3b0764, #581c87); border: 3px solid #facc15; z-index: 10; transform-origin: left center; transition: transform 1.2s ease-in-out; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fde047; font-size: 18px; font-weight: 800; text-align: center; padding: 16px; }
-    .stage-3d.open .book-cover { transform: rotateY(-120deg); opacity: 0; }
-    .scroll-curtain { position: absolute; inset: 0; background: linear-gradient(180deg, #78350f, #451a03); border-bottom: 8px solid #d4af37; z-index: 10; transition: transform 1.2s ease-in-out; display: flex; align-items: center; justify-content: center; color: #fde68a; font-weight: 800; text-align: center; padding: 16px; pointer-events: none; }
-    .stage-3d.open .scroll-curtain { transform: translateY(-100%); }
-
-    /* Doc & Resume */
-    .a4-doc { width: 100%; background: #fff; padding: 14px; border: 1px solid #d1d5db; font-size: 13px; line-height: 1.6; overflow-wrap: break-word; }
-    .resume-doc h2 { font-size: 18px; border-bottom: 2px solid #111; padding-bottom: 4px; margin-bottom: 6px; }
-    .resume-doc h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 2px; }
-
     .install-banner {
       display: none; background: #111; color: #fff; padding: 10px 12px; border-radius: 12px;
       margin-bottom: 10px; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px;
@@ -550,7 +530,7 @@
     .hidden { display: none !important; }
 
     .site-footer {
-      width: 100%; max-width: 1040px; margin: 18px auto 12px; padding: 16px 14px;
+      width: 100%; max-width: 1060px; margin: 18px auto 12px; padding: 16px 14px;
       background: #fff; border-top: 1.5px solid #e5e7eb; border-radius: 14px;
       text-align: center; font-size: 12px; color: #4b5563;
     }
@@ -578,39 +558,35 @@
     </div>
 
     <div class="lifetime-strip" id="lifetimeStrip">
-      <span id="lifetime-msg">👑 <b>ઓલ-ઇન-વન લાઇફટાઇમ પાસ:</b> માત્ર ₹149 માં બધા 5 સ્ટુડિયો ટૂલ્સ કાયમ માટે અનલોક!</span>
+      <span id="lifetime-msg">👑 <b>ઓલ-ઇન-વન લાઇફટાઇમ પાસ:</b> માત્ર ₹149 માં બધા 5 પ્રીમિયમ સ્ટુડિયો ટૂલ્સ કાયમ માટે!</span>
       <button id="lifetime-btn" onclick="unlockLifetime()">₹149 પાસ અનલોક (Demo)</button>
     </div>
 
     <div class="tabs">
       <button class="tab active" onclick="switchTool('biodata', this)" id="tab-biodata">💍 લગ્ન બાયોડેટા સ્ટુડિયો</button>
-      <button class="tab" onclick="switchTool('passport', this)" id="tab-passport">🪪 પાસપોર્ટ ફોટો (₹19)</button>
-      <button class="tab" onclick="switchTool('kankotri', this)" id="tab-kankotri">✨ ડિજિટલ કંકોત્રી (₹29–₹299)</button>
-      <button class="tab" onclick="switchTool('doc', this)" id="tab-doc">📄 અરજી & ડોક્યુમેન્ટ (₹19)</button>
-      <button class="tab" onclick="switchTool('resume', this)" id="tab-resume">💼 AI Resume (₹49)</button>
+      <button class="tab" onclick="switchTool('kankotri', this)" id="tab-kankotri">✨ 3D કંકોત્રી સ્ટુડિયો</button>
+      <button class="tab" onclick="switchTool('passport', this)" id="tab-passport">🪪 પાસપોર્ટ ફોટો સ્ટુડિયો</button>
+      <button class="tab" onclick="switchTool('doc', this)" id="tab-doc">📄 અરજી & ડોક્યુમેન્ટ સ્ટુડિયો</button>
+      <button class="tab" onclick="switchTool('resume', this)" id="tab-resume">💼 AI Resume સ્ટુડિયો</button>
     </div>
 
     <!-- ==================== TOOL 1: PREMIUM BIODATA STUDIO ==================== -->
     <section id="tool-biodata" class="grid">
       <div class="card">
         <div class="card-title">
-          <span id="h-bio">💍 લગ્ન બાયોડેટા સ્ટુડિયો</span>
+          <span>💍 લગ્ન બાયોડેટા સ્ટુડિયો</span>
           <span class="price-badge">₹29 / ₹149 Pass</span>
         </div>
-
-        <!-- 3 Step Mini-Tabs -->
-        <div class="subtabs">
-          <button class="subtab active" onclick="switchBioTab('theme', this)">1. 🎨 થીમ (8)</button>
-          <button class="subtab" onclick="switchBioTab('details', this)">2. 👤 વિગત</button>
-          <button class="subtab" onclick="switchBioTab('photo', this)">3. 🖼️ ફોટો & સ્ટાઇલ</button>
+        <div class="subtabs" id="bio-subtabs">
+          <button class="subtab active" onclick="switchSubTab('bio', 'theme', this)">1. 🎨 થીમ (8)</button>
+          <button class="subtab" onclick="switchSubTab('bio', 'details', this)">2. 👤 વિગત</button>
+          <button class="subtab" onclick="switchSubTab('bio', 'photo', this)">3. 🖼️ ફોટો & સ્ટાઇલ</button>
         </div>
 
-        <!-- SUB-TAB 1: THEMES & HEADER -->
         <div id="bio-pane-theme">
-          <div class="sec-head"><span>૮ શાહી બાયોડેટા થીમ્સ પસંદ કરો</span></div>
+          <div class="sec-head"><span>૮ શાહી બાયોડેટા થીમ્સ</span></div>
           <div class="bio-tpl-grid" id="bio-tpl-grid"></div>
-
-          <div class="sec-head"><span>શુભ પ્રતીક & મંત્ર (Header)</span></div>
+          <div class="sec-head"><span>શુભ પ્રતીક & મંત્ર</span></div>
           <div class="chip-row" id="symbol-chips">
             <button class="chip active" onclick="setBioSymbol('ganesh', this)">🙏 ગણેશજી</button>
             <button class="chip" onclick="setBioSymbol('swastik', this)">卐 સ્વસ્તિક</button>
@@ -619,42 +595,33 @@
           </div>
           <div class="row2">
             <div class="field">
-              <label>મંત્ર / કુળદેવી પસંદ કરો</label>
-              <select id="b-mantra-preset" onchange="applyMantraPreset()">
+              <label>મંત્ર / કુળદેવી</label>
+              <select id="b-mantra-preset" onchange="document.getElementById('b-mantra').value=this.value;renderBio()">
                 <option value="॥ શ્રી ગણેશાય નમઃ ॥">॥ શ્રી ગણેશાય નમઃ ॥</option>
                 <option value="॥ જય અંબે ॥">॥ જય અંબે ॥</option>
                 <option value="॥ જય ખોડિયાર મા ॥">॥ જય ખોડિયાર મા ॥</option>
                 <option value="॥ જય સ્વામિનારાયણ ॥">॥ જય સ્વામિનારાયણ ॥</option>
                 <option value="॥ જય શ્રી કૃષ્ણ ॥">॥ જય શ્રી કૃષ્ણ ॥</option>
-                <option value="॥ ૐ નમઃ શિવાય ॥">॥ ૐ નમઃ શિવાય ॥</option>
                 <option value="|| SHREE GANESHAY NAMAH ||">|| SHREE GANESHAY NAMAH ||</option>
               </select>
             </div>
-            <div class="field">
-              <label>અથવા જાતે લખો</label>
-              <input type="text" id="b-mantra" value="॥ શ્રી ગણેશાય નમઃ ॥" oninput="renderBio()" />
-            </div>
+            <div class="field"><label>અથવા જાતે લખો</label><input type="text" id="b-mantra" value="॥ શ્રી ગણેશાય નમઃ ॥" oninput="renderBio()" /></div>
           </div>
-          <div class="field">
-            <label>બાયોડેટા ટાઇટલ</label>
-            <input type="text" id="b-title" value="લગ્ન બાયોડેટા" oninput="renderBio()" />
-          </div>
+          <div class="field"><label>બાયોડેટા ટાઇટલ</label><input type="text" id="b-title" value="લગ્ન બાયોડેટા" oninput="renderBio()" /></div>
         </div>
 
-        <!-- SUB-TAB 2: FULL DETAILS + MOSAL + VOICE + CUSTOM FIELDS -->
         <div id="bio-pane-details" class="hidden">
-          <div style="font-size:11.5px;color:#4b5563;background:#f9fafb;padding:7px 10px;border-radius:8px;margin-bottom:8px;border:1px solid #e5e7eb">
-            🎙️ <b>ટિપ:</b> કોઈપણ બોક્સની બાજુના માઇક બટન પર ક્લિક કરીને ગુજરાતીમાં બોલીને પણ વિગત ભરી શકો છો!
+          <div style="font-size:11.5px;color:#374151;background:#f9fafb;padding:7px 10px;border-radius:8px;margin-bottom:8px;border:1px solid #e5e7eb">
+            🎙️ માઇક બટન દબાવી ગુજરાતીમાં બોલીને પણ વિગત ભરી શકો છો.
           </div>
-
-          <div class="sec-head"><span>૧. વ્યક્તિગત વિગત (Personal)</span></div>
+          <div class="sec-head"><span>૧. વ્યક્તિગત વિગત</span></div>
           <div class="row2">
-            <div class="field"><label>પૂરું નામ</label><div class="input-wrap"><input type="text" id="b-name" value="રાજેશભાઈ મહેશભાઈ પટેલ" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-name', this)">🎙️</button></div></div>
+            <div class="field"><label>પૂરું નામ</label><div class="input-wrap"><input type="text" id="b-name" value="રાજેશભાઈ મહેશભાઈ પટેલ" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-name', this, renderBio)">🎙️</button></div></div>
             <div class="field"><label>જન્મ તારીખ</label><input type="text" id="b-dob" value="૧૫/૦૮/૧૯૯૭" oninput="renderBio()" /></div>
           </div>
           <div class="row2">
             <div class="field"><label>જન્મ સમય</label><input type="text" id="b-time" value="સવારે ૧૦:૩૦ કલાકે" oninput="renderBio()" /></div>
-            <div class="field"><label>જન્મ સ્થળ</label><div class="input-wrap"><input type="text" id="b-place" value="સુરત, ગુજરાત" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-place', this)">🎙️</button></div></div>
+            <div class="field"><label>જન્મ સ્થળ</label><div class="input-wrap"><input type="text" id="b-place" value="સુરત, ગુજરાત" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-place', this, renderBio)">🎙️</button></div></div>
           </div>
           <div class="row2">
             <div class="field"><label>રાશિ / નક્ષત્ર</label><input type="text" id="b-rashi" value="તુલા (ર, ત)" oninput="renderBio()" /></div>
@@ -662,16 +629,16 @@
           </div>
           <div class="row2">
             <div class="field"><label>જ્ઞાતિ / ગોત્ર</label><input type="text" id="b-caste" value="લેઉવા પટેલ" oninput="renderBio()" /></div>
-            <div class="field"><label>અભ્યાસ (Education)</label><div class="input-wrap"><input type="text" id="b-edu" value="B.E. Computer Engineering" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-edu', this)">🎙️</button></div></div>
+            <div class="field"><label>અભ્યાસ</label><div class="input-wrap"><input type="text" id="b-edu" value="B.E. Computer Engineering" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-edu', this, renderBio)">🎙️</button></div></div>
           </div>
           <div class="row2">
-            <div class="field"><label>નોકરી / વ્યવસાય</label><div class="input-wrap"><input type="text" id="b-job" value="સોફ્ટવેર એન્જિનિયર (સુરત)" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-job', this)">🎙️</button></div></div>
-            <div class="field"><label>વાર્ષિક આવક (ખાલી રાખશો તો નહીં દેખાય)</label><input type="text" id="b-income" value="₹૧૨,૦૦,૦૦૦ / વર્ષ" oninput="renderBio()" /></div>
+            <div class="field"><label>નોકરી / વ્યવસાય</label><div class="input-wrap"><input type="text" id="b-job" value="સોફ્ટવેર એન્જિનિયર (સુરત)" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-job', this, renderBio)">🎙️</button></div></div>
+            <div class="field"><label>વાર્ષિક આવક (વૈકલ્પિક)</label><input type="text" id="b-income" value="₹૧૨,૦૦,૦૦૦ / વર્ષ" oninput="renderBio()" /></div>
           </div>
 
-          <div class="sec-head"><span>૨. પારિવારિક વિગત (Family)</span></div>
+          <div class="sec-head"><span>૨. પારિવારિક વિગત</span></div>
           <div class="row2">
-            <div class="field"><label>પિતાનું નામ</label><div class="input-wrap"><input type="text" id="b-father" value="મહેશભાઈ કરશનભાઈ પટેલ" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-father', this)">🎙️</button></div></div>
+            <div class="field"><label>પિતાનું નામ</label><div class="input-wrap"><input type="text" id="b-father" value="મહેશભાઈ કરશનભાઈ પટેલ" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-father', this, renderBio)">🎙️</button></div></div>
             <div class="field"><label>પિતાનો વ્યવસાય</label><input type="text" id="b-fjob" value="ટેક્સટાઇલ બિઝનેસ" oninput="renderBio()" /></div>
           </div>
           <div class="row2">
@@ -682,159 +649,143 @@
 
           <div class="sec-head">
             <span>૩. મોસાળ પક્ષ & સંપર્ક</span>
-            <label style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer">
-              <input type="checkbox" id="b-show-mosal" checked onchange="renderBio()" /> મોસાળ બતાવો
-            </label>
+            <label style="font-size:11px;display:flex;align-items:center;gap:4px"><input type="checkbox" id="b-show-mosal" checked onchange="renderBio()" /> મોસાળ બતાવો</label>
           </div>
           <div class="row2">
-            <div class="field"><label>મામાનું નામ (મોસાળ)</label><input type="text" id="b-mama" value="રમેશભાઈ વલ્લભભાઈ સોરઠિયા" oninput="renderBio()" /></div>
+            <div class="field"><label>મામાનું નામ</label><input type="text" id="b-mama" value="રમેશભાઈ વલ્લભભાઈ સોરઠિયા" oninput="renderBio()" /></div>
             <div class="field"><label>મોસાળ ગામ</label><input type="text" id="b-mosal-city" value="અમરેલી (હાલ સુરત)" oninput="renderBio()" /></div>
           </div>
           <div class="row2">
             <div class="field"><label>સંપર્ક નંબર</label><input type="text" id="b-phone" value="+91 98765 43210" oninput="renderBio()" /></div>
-            <div class="field"><label>હાલનું સરનામું</label><div class="input-wrap"><input type="text" id="b-addr" value="યોગી ચોક, સુરત, ગુજરાત" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-addr', this)">🎙️</button></div></div>
+            <div class="field"><label>હાલનું સરનામું</label><div class="input-wrap"><input type="text" id="b-addr" value="યોગી ચોક, સુરત, ગુજરાત" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-addr', this, renderBio)">🎙️</button></div></div>
           </div>
 
-          <div class="sec-head">
-            <span>૪. વધારાની વિગત (Custom Fields)</span>
-            <button class="f-btn active" onclick="addCustomBioField()">+ નવી લાઇન ઉમેરો</button>
-          </div>
+          <div class="sec-head"><span>૪. વધારાની વિગત (Custom)</span><button class="f-btn active" onclick="addCustomBioField()">+ ઉમેરો</button></div>
           <div id="custom-bio-list"></div>
         </div>
 
-        <!-- SUB-TAB 3: PHOTO STUDIO & TYPOGRAPHY -->
         <div id="bio-pane-photo" class="hidden">
-          <div class="sec-head"><span>ફોટો અપલોડ & ફ્રેમ સ્ટુડિયો</span></div>
+          <div class="sec-head"><span>ફોટો & ફ્રેમ સ્ટુડિયો</span></div>
           <div class="row2">
-            <div class="field"><label>ફોટો પસંદ કરો</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'bio')" /></div>
-            <div class="field"><label>ફોટો દૂર કરો</label><button class="btn btn-outline" style="width:100%;padding:8px" onclick="clearBioPhoto()">🗑️ ફોટો હટાવો</button></div>
+            <div class="field"><label>ફોટો અપલોડ</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'bio')" /></div>
+            <div class="field"><label>ફોટો હટાવો</label><button class="btn btn-outline" style="width:100%;padding:8px" onclick="bioPhoto='';renderBio()">🗑️ દૂર કરો</button></div>
           </div>
           <div class="field">
-            <label>ફોટો આકાર (Frame Shape)</label>
+            <label>ફોટો ફ્રેમ આકાર</label>
             <div class="chip-row" id="shape-chips">
-              <button class="chip active" onclick="setPhotoShape('arch', this)">🕌 શાહી મહેરાબ</button>
+              <button class="chip active" onclick="setPhotoShape('arch', this)">🕌 મહેરાબ</button>
               <button class="chip" onclick="setPhotoShape('rounded', this)">⬜ રાઉન્ડ</button>
               <button class="chip" onclick="setPhotoShape('circle', this)">⚪ ગોળ</button>
               <button class="chip" onclick="setPhotoShape('square', this)">⬛ ચોરસ</button>
             </div>
           </div>
           <div class="row2">
-            <div class="field">
-              <label><span>ફોટો ઝૂમ (Zoom)</span><span id="lbl-zoom">100%</span></label>
-              <input type="range" id="b-zoom" min="100" max="180" value="100" oninput="renderBio()" />
-            </div>
-            <div class="field">
-              <label><span>ફોટો ઉપર-નીચે (Position)</span><span id="lbl-pos">25%</span></label>
-              <input type="range" id="b-pos" min="0" max="100" value="25" oninput="renderBio()" />
-            </div>
+            <div class="field"><label><span>ફોટો ઝૂમ</span><span id="lbl-zoom">100%</span></label><input type="range" id="b-zoom" min="100" max="180" value="100" oninput="renderBio()" /></div>
+            <div class="field"><label><span>ઉપર-નીચે પોઝિશન</span><span id="lbl-pos">25%</span></label><input type="range" id="b-pos" min="0" max="100" value="25" oninput="renderBio()" /></div>
           </div>
-
-          <div class="sec-head"><span>અક્ષર & કલર સ્ટાઇલ</span></div>
-          <div class="field">
-            <label><span>અક્ષરની સાઇઝ (Font Size)</span><span id="lbl-fsize">12.5px</span></label>
-            <input type="range" id="b-fsize" min="10.5" max="15.5" step="0.5" value="12.5" oninput="renderBio()" />
-          </div>
-          <div class="field">
-            <label>હેડિંગ & બોર્ડર કલર બદલો (Custom Accent)</label>
-            <div class="color-dots" id="bio-accent-dots"></div>
-          </div>
-          <div class="field" style="margin-top:8px">
-            <label style="justify-content:flex-start;gap:8px;cursor:pointer">
-              <input type="checkbox" id="b-show-toran" checked onchange="renderBio()" /> ઉપર શાહી તોરણ / કોર્નર ડિઝાઇન બતાવો
-            </label>
-          </div>
+          <div class="sec-head"><span>અક્ષર & કલર</span></div>
+          <div class="field"><label><span>અક્ષરની સાઇઝ</span><span id="lbl-fsize">12.5px</span></label><input type="range" id="b-fsize" min="10.5" max="15.5" step="0.5" value="12.5" oninput="renderBio()" /></div>
+          <div class="field"><label>હેડિંગ & બોર્ડર કલર</label><div class="color-dots" id="bio-accent-dots"></div></div>
+          <div class="field"><label style="justify-content:flex-start;gap:8px"><input type="checkbox" id="b-show-toran" checked onchange="renderBio()" /> શાહી તોરણ & કોર્નર ડિઝાઇન બતાવો</label></div>
         </div>
       </div>
 
-      <!-- BIODATA LIVE STUDIO PREVIEW -->
       <div class="card">
-        <div class="card-title">
-          <span>✨ લાઇવ સ્ટુડિયો પ્રીવ્યુ</span>
-          <span style="font-size:11px;color:#6b7280;font-weight:600">A4 Print-Ready HD</span>
-        </div>
+        <div class="card-title"><span>✨ લાઇવ સ્ટુડિયો પ્રીવ્યુ</span><span style="font-size:11px;color:#6b7280">A4 Print-Ready</span></div>
         <div class="preview-wrap" id="wrap-biodata">
-          <div class="watermark-overlay">
-            <div class="watermark-text">SMART SEVA HUB • PREVIEW</div>
-            <div class="watermark-text">SMART SEVA HUB • PREVIEW</div>
-          </div>
+          <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
           <div class="bio-studio-doc" id="out-biodata"></div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-black" onclick="unlockTool('biodata', 29)">✅ ₹29 સિંગલ અનલોક (Demo)</button>
-          <button class="btn btn-indigo" onclick="unlockLifetime()">👑 ₹149 લાઇફટાઇમ પાસ</button>
+          <button class="btn btn-black" onclick="unlockTool('biodata', 29)">✅ ₹29 અનલોક (Demo)</button>
+          <button class="btn btn-indigo" onclick="unlockLifetime()">👑 ₹149 લાઇફટાઇમ</button>
         </div>
         <div class="btn-row" style="margin-top:8px">
-          <button class="btn btn-outline" onclick="downloadPNG('out-biodata', 'shahi-biodata.png', 'biodata')">🖼️ HD PNG (WhatsApp)</button>
-          <button class="btn btn-green" onclick="downloadPDF('out-biodata', 'shahi-biodata.pdf', 'biodata')">📄 પ્રિન્ટ-રેડી A4 PDF</button>
+          <button class="btn btn-outline" onclick="downloadPNG('out-biodata', 'shahi-biodata.png', 'biodata')">🖼️ HD PNG</button>
+          <button class="btn btn-green" onclick="downloadPDF('out-biodata', 'shahi-biodata.pdf', 'biodata')">📄 પ્રિન્ટ A4 PDF</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TOOL 2: PASSPORT ==================== -->
-    <section id="tool-passport" class="grid hidden">
-      <div class="card">
-        <div class="card-title"><span>પાસપોર્ટ ફોટો શીટ</span><span class="price-badge">₹19</span></div>
-        <div class="field"><label>ફોટો અપલોડ કરો</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'pp')" /></div>
-        <div class="row2">
-          <div class="field"><label>શીટ સાઇઝ</label>
-            <select id="pp-count" onchange="renderPassport()">
-              <option value="8">4×6 ઇંચ (8 ફોટા)</option>
-              <option value="12">A4 હાફ (12 ફોટા)</option>
-              <option value="20">A4 ફુલ (20 ફોટા)</option>
-            </select>
-          </div>
-          <div class="field"><label>બેકગ્રાઉન્ડ કલર</label>
-            <select id="pp-bg" onchange="renderPassport()">
-              <option value="#ffffff">સફેદ (White)</option>
-              <option value="#1d4ed8">રોયલ બ્લુ</option>
-              <option value="#38bdf8">સ્કાય બ્લુ</option>
-            </select>
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title"><span>પ્રિન્ટ શીટ પ્રીવ્યુ</span></div>
-        <div class="preview-wrap" id="wrap-passport">
-          <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
-          <div class="pp-sheet" id="out-passport"></div>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-black" onclick="unlockTool('passport', 19)">✅ Demo UPI Pay (₹19)</button>
-          <button class="btn btn-outline" onclick="downloadPNG('out-passport', 'passport-sheet.png', 'passport')">🖼️ HD PNG</button>
-          <button class="btn btn-outline" onclick="downloadPDF('out-passport', 'passport-sheet.pdf', 'passport')">📄 HD PDF</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TOOL 3: KANKOTRI ==================== -->
+    <!-- ==================== TOOL 2: PREMIUM 3D KANKOTRI STUDIO ==================== -->
     <section id="tool-kankotri" class="grid hidden">
       <div class="card">
-        <div class="card-title"><span>ડિજિટલ કંકોત્રી સ્ટુડિયો (12 ટેમ્પ્લેટ્સ)</span><span class="price-badge" id="k-price-badge">₹299</span></div>
-        <div class="filter-row">
-          <button class="f-btn active" onclick="filterTpl('all', this)">બધા (12)</button>
-          <button class="f-btn" onclick="filterTpl('normal', this)">નોર્મલ (₹29–₹49)</button>
-          <button class="f-btn" onclick="filterTpl('premium', this)">પ્રીમિયમ (₹99–₹149)</button>
-          <button class="f-btn" onclick="filterTpl('live3d', this)">3D લાઇવ (₹199–₹299)</button>
+        <div class="card-title">
+          <span>✨ 3D ડિજિટલ કંકોત્રી સ્ટુડિયો</span>
+          <span class="price-badge" id="k-price-badge">₹299 / ₹149 Pass</span>
         </div>
-        <div class="tpl-grid" id="tpl-grid"></div>
-        <div class="row2">
-          <div class="field"><label>પ્રસંગનું શીર્ષક</label><input type="text" id="k-title" value="॥ શ્રી ગણેશાય નમઃ ॥" oninput="renderKankotri()" /></div>
-          <div class="field"><label>મુખ્ય નામ</label><input type="text" id="k-names" value="ચિ. આરવ સંગ ચિ. કાવ્યા" oninput="renderKankotri()" /></div>
+        <div class="subtabs" id="kan-subtabs">
+          <button class="subtab active" onclick="switchSubTab('kan', 'theme', this)">1. 🎨 થીમ (12)</button>
+          <button class="subtab" onclick="switchSubTab('kan', 'details', this)">2. 📅 પ્રસંગ & વિગત</button>
+          <button class="subtab" onclick="switchSubTab('kan', 'style', this)">3. 🖼️ ફોટો & સંગીત</button>
         </div>
-        <div class="row2">
-          <div class="field"><label>તારીખ & સમય</label><input type="text" id="k-date" value="તા. ૧૮/૦૨/૨૦૨૭, ગુરુવાર" oninput="renderKankotri()" /></div>
-          <div class="field"><label>સ્થળ</label><input type="text" id="k-venue" value="શુભમ પાર્ટી પ્લોટ, સુરત" oninput="renderKankotri()" /></div>
+
+        <div id="kan-pane-theme">
+          <div class="sec-head"><span>પ્રસંગ પસંદ કરો (રેડી ટહુકો આવશે)</span></div>
+          <div class="chip-row" id="k-event-presets">
+            <button class="chip active" onclick="applyKankotriEvent('lagn', this)">💍 લગ્ન</button>
+            <button class="chip" onclick="applyKankotriEvent('sagai', this)">💐 સગાઈ</button>
+            <button class="chip" onclick="applyKankotriEvent('vastu', this)">🏠 વાસ્તુ</button>
+            <button class="chip" onclick="applyKankotriEvent('simant', this)">👶 સીમંત</button>
+            <button class="chip" onclick="applyKankotriEvent('bday', this)">🎂 બર્થડે</button>
+            <button class="chip" onclick="applyKankotriEvent('shop', this)">🏪 દુકાન ઉદ્ઘાટન</button>
+          </div>
+          <div class="sec-head"><span>૧૨ ડિઝાઇન & 3D લાઇવ ટેમ્પ્લેટ્સ</span></div>
+          <div class="filter-row">
+            <button class="f-btn active" onclick="filterTpl('all', this)">બધા (12)</button>
+            <button class="f-btn" onclick="filterTpl('normal', this)">નોર્મલ (₹29–₹49)</button>
+            <button class="f-btn" onclick="filterTpl('premium', this)">પ્રીમિયમ (₹99–₹149)</button>
+            <button class="f-btn" onclick="filterTpl('live3d', this)">3D લાઇવ (₹199–₹299)</button>
+          </div>
+          <div class="tpl-grid" id="tpl-grid"></div>
         </div>
-        <div class="field"><label>શુભ સંદેશ / ટહુકો</label><textarea id="k-msg" oninput="renderKankotri()">અમારા આંગણે આવેલા શુભ પ્રસંગે સહપરિવાર પધારી નવદંપતીને આશીર્વાદ આપવા ભાવભર્યું આમંત્રણ.</textarea></div>
+
+        <div id="kan-pane-details" class="hidden">
+          <div class="sec-head"><span>મુખ્ય વિગત & ટહુકો</span></div>
+          <div class="row2">
+            <div class="field"><label>શુભ મંત્ર</label><input type="text" id="k-title" value="॥ શ્રી ગણેશાય નમઃ ॥" oninput="renderKankotri()" /></div>
+            <div class="field"><label>પ્રસંગ નામ</label><input type="text" id="k-evname" value="શુભ લગ્ન આમંત્રણ" oninput="renderKankotri()" /></div>
+          </div>
+          <div class="field"><label>મુખ્ય નામ (વર-વધૂ / વ્યક્તિ)</label><div class="input-wrap"><input type="text" id="k-names" value="ચિ. આરવ સંગ ચિ. કાવ્યા" oninput="renderKankotri()" /><button class="mic-btn" onclick="dictate('k-names', this, renderKankotri)">🎙️</button></div></div>
+          <div class="field"><label>ટહુકો / ભાવભર્યું આમંત્રણ</label><textarea id="k-msg" oninput="renderKankotri()">અમારા આંગણે આવેલા શુભ લગ્ન પ્રસંગે સહપરિવાર પધારી નવદંપતીને આશીર્વાદ આપવા ભાવભર્યું આમંત્રણ.</textarea></div>
+          <div class="row2">
+            <div class="field"><label>મુખ્ય તારીખ & વાર</label><input type="text" id="k-date" value="તા. ૧૮/૦૨/૨૦૨૭, ગુરુવાર" oninput="renderKankotri()" /></div>
+            <div class="field"><label>શુભ સ્થળ</label><input type="text" id="k-venue" value="શુભમ પાર્ટી પ્લોટ, સુરત" oninput="renderKankotri()" /></div>
+          </div>
+          <div class="field"><label>નિમંત્રક (પરિવારનું નામ & ફોન)</label><input type="text" id="k-host" value="લિ. શ્રી મહેશભાઈ પટેલ & પરિવાર • 98765 43210" oninput="renderKankotri()" /></div>
+          <div class="field"><label>Google Maps લોકેશન લિંક (વૈકલ્પિક)</label><input type="url" id="k-map" placeholder="https://maps.google.com/..." oninput="renderKankotri()" /></div>
+
+          <div class="sec-head"><span>શુભ પ્રસંગોનું ટાઇમ-ટેબલ</span><button class="f-btn active" onclick="addKankotriRow()">+ પ્રસંગ ઉમેરો</button></div>
+          <div id="k-schedule-list"></div>
+        </div>
+
+        <div id="kan-pane-style" class="hidden">
+          <div class="sec-head"><span>વર-વધૂ / પ્રસંગનો ફોટો</span></div>
+          <div class="row2">
+            <div class="field"><label>ફોટો અપલોડ</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'kan')" /></div>
+            <div class="field"><label>ફોટો હટાવો</label><button class="btn btn-outline" style="width:100%;padding:8px" onclick="kanPhoto='';renderKankotri()">🗑️ દૂર કરો</button></div>
+          </div>
+          <div class="field">
+            <label>ફોટો ફ્રેમ આકાર</label>
+            <div class="chip-row" id="k-shape-chips">
+              <button class="chip active" onclick="setKanPhotoShape('arch', this)">🕌 મહેરાબ</button>
+              <button class="chip" onclick="setKanPhotoShape('circle', this)">⚪ ગોળ</button>
+              <button class="chip" onclick="setKanPhotoShape('rounded', this)">⬜ રાઉન્ડ</button>
+            </div>
+          </div>
+          <div class="sec-head"><span>શુભ સંગીત & શણગાર</span></div>
+          <div class="field"><label style="justify-content:flex-start;gap:8px"><input type="checkbox" id="k-music" checked /> 🔊 3D કાર્ડ ખુલે ત્યારે મંગળ સંગીત વગાડો</label></div>
+          <div class="field"><label style="justify-content:flex-start;gap:8px"><input type="checkbox" id="k-toran" checked onchange="renderKankotri()" /> ઉપર શાહી તોરણ & ગણેશજી બતાવો</label></div>
+        </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>લાઇવ પ્રીવ્યુ</span>
+          <span>✨ લાઇવ 3D સ્ટેજ</span>
           <button class="f-btn active" onclick="toggle3D()">▶ લાઇવ ચલાવો / ખોલો</button>
         </div>
         <div class="preview-wrap" id="wrap-kankotri">
-          <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
+          <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
           <div class="stage-3d" id="stage-3d" onclick="toggle3D()">
             <div id="k-overlay-3d"></div>
             <div class="k-card" id="out-kankotri"></div>
@@ -842,6 +793,9 @@
         </div>
         <div class="btn-row">
           <button class="btn btn-black" id="k-pay-btn" onclick="unlockTool('kankotri', currentTpl.price)">✅ Demo UPI Pay (₹299)</button>
+          <button class="btn btn-indigo" onclick="unlockLifetime()">👑 ₹149 લાઇફટાઇમ</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px">
           <button class="btn btn-outline" onclick="downloadPNG('out-kankotri', 'kankotri.png', 'kankotri')">🖼️ HD PNG</button>
           <button class="btn btn-outline" onclick="downloadPDF('out-kankotri', 'kankotri.pdf', 'kankotri')">📄 HD PDF</button>
           <button class="btn btn-green" onclick="downloadLiveHTML()">📲 લાઇવ 3D HTML</button>
@@ -849,61 +803,128 @@
       </div>
     </section>
 
-    <!-- ==================== TOOL 4: DOCUMENT MAKER ==================== -->
+    <!-- ==================== TOOL 3: PASSPORT PHOTO STUDIO ==================== -->
+    <section id="tool-passport" class="grid hidden">
+      <div class="card">
+        <div class="card-title"><span>🪪 પાસપોર્ટ ફોટો સ્ટુડિયો</span><span class="price-badge">₹19 / ₹149 Pass</span></div>
+        <div class="field"><label>ફોટો અપલોડ કરો</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'pp')" /></div>
+        <div class="row2">
+          <div class="field"><label>પ્રિન્ટ શીટ સાઇઝ</label>
+            <select id="pp-count" onchange="renderPassport()">
+              <option value="8">4×6 ઇંચ (8 ફોટા)</option>
+              <option value="12">A4 હાફ (12 ફોટા)</option>
+              <option value="20">A4 સ્ટાન્ડર્ડ (20 ફોટા)</option>
+              <option value="24">A4 મેક્સ (24 ફોટા)</option>
+            </select>
+          </div>
+          <div class="field"><label>બેકગ્રાઉન્ડ કલર</label>
+            <select id="pp-bg" onchange="renderPassport()">
+              <option value="#ffffff">સફેદ (White)</option>
+              <option value="#1d4ed8">રોયલ બ્લુ</option>
+              <option value="#38bdf8">સ્કાય બ્લુ</option>
+              <option value="#e5e7eb">લાઇટ ગ્રે</option>
+              <option value="#dc2626">રેડ</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label><span>ફોટો ઝૂમ</span><span id="pp-z-lbl">100%</span></label><input type="range" id="pp-zoom" min="100" max="170" value="100" oninput="renderPassport()" /></div>
+          <div class="field"><label><span>બ્રાઇટનેસ (પ્રકાશ)</span><span id="pp-b-lbl">100%</span></label><input type="range" id="pp-bright" min="80" max="135" value="100" oninput="renderPassport()" /></div>
+        </div>
+        <div class="field"><label style="justify-content:flex-start;gap:8px"><input type="checkbox" id="pp-cut" checked onchange="renderPassport()" /> કાપવા માટે ડોટેડ બોર્ડર લાઇન બતાવો</label></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>પ્રિન્ટ-રેડી શીટ પ્રીવ્યુ</span></div>
+        <div class="preview-wrap" id="wrap-passport">
+          <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
+          <div class="pp-sheet" id="out-passport"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-black" onclick="unlockTool('passport', 19)">✅ ₹19 અનલોક (Demo)</button>
+          <button class="btn btn-indigo" onclick="unlockLifetime()">👑 ₹149 લાઇફટાઇમ</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="btn btn-outline" onclick="downloadPNG('out-passport', 'passport-sheet.png', 'passport')">🖼️ HD PNG</button>
+          <button class="btn btn-green" onclick="downloadPDF('out-passport', 'passport-sheet.pdf', 'passport')">📄 પ્રિન્ટ PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 4: DOCUMENT & APPLICATION STUDIO ==================== -->
     <section id="tool-doc" class="grid hidden">
       <div class="card">
-        <div class="card-title"><span>અરજી & ડોક્યુમેન્ટ મેકર</span><span class="price-badge">₹19</span></div>
-        <div class="field"><label>ડોક્યુમેન્ટ પ્રકાર</label>
-          <select id="d-type" onchange="renderDoc()">
-            <option value="bank">બેંક ખાતા અરજી</option>
-            <option value="rent">ભાડા કરાર (Rent Agreement)</option>
-            <option value="resign">રાજીનામું (Resignation)</option>
-            <option value="govt">સરકારી અરજી</option>
+        <div class="card-title"><span>📄 અરજી & ડોક્યુમેન્ટ સ્ટુડિયો (8 નમૂના)</span><span class="price-badge">₹19 / ₹149 Pass</span></div>
+        <div class="field"><label>તૈયાર નમૂનો પસંદ કરો</label>
+          <select id="d-type" onchange="applyDocPreset()">
+            <option value="bank_mob">૧. બેંકમાં મોબાઇલ નંબર અપડેટ અરજી</option>
+            <option value="bank_kyc">૨. બેંક KYC / ATM કાર્ડ અરજી</option>
+            <option value="rent">૩. મકાન ભાડા કરાર (Rent Agreement)</option>
+            <option value="resign">૪. નોકરીમાંથી રાજીનામું (Resignation)</option>
+            <option value="school">૫. સ્કૂલ / કોલેજ લિવિંગ સર્ટિફિકેટ અરજી</option>
+            <option value="govt">૬. નગરપાલિકા / વીજળી સરકારી અરજી</option>
+            <option value="affidavit">૭. સાદી બાંહેધરી / સોગંદનામું</option>
+            <option value="en_app">8. English Formal Application</option>
           </select>
         </div>
         <div class="row2">
-          <div class="field"><label>અરજદારનું નામ</label><input type="text" id="d-name" value="સુધીરભાઈ પટેલ" oninput="renderDoc()" /></div>
+          <div class="field"><label>અરજદારનું નામ</label><div class="input-wrap"><input type="text" id="d-name" value="સુધીરભાઈ પટેલ" oninput="renderDoc()" /><button class="mic-btn" onclick="dictate('d-name', this, renderDoc)">🎙️</button></div></div>
           <div class="field"><label>તારીખ</label><input type="text" id="d-date" value="28/12/2026" oninput="renderDoc()" /></div>
         </div>
-        <div class="field"><label>પ્રતિ (To)</label><input type="text" id="d-to" value="મેનેજર શ્રી, સ્ટેટ બેંક ઓફ ઇન્ડિયા, સુરત" oninput="renderDoc()" /></div>
-        <div class="field"><label>વિષય / વિગત</label><textarea id="d-body" oninput="renderDoc()">મારા બચત ખાતામાં મોબાઇલ નંબર અપડેટ કરવા બાબત. કૃપા કરી મારો નવો મોબાઇલ નંબર લિંક કરી આપવા વિનંતી છે.</textarea></div>
+        <div class="field"><label>પ્રતિ (To)</label><div class="input-wrap"><input type="text" id="d-to" value="મેનેજર શ્રી, સ્ટેટ બેંક ઓફ ઇન્ડિયા, સુરત" oninput="renderDoc()" /><button class="mic-btn" onclick="dictate('d-to', this, renderDoc)">🎙️</button></div></div>
+        <div class="field"><label>વિષય (Subject)</label><input type="text" id="d-sub" value="બચત ખાતામાં નવો મોબાઇલ નંબર અપડેટ કરવા બાબત." oninput="renderDoc()" /></div>
+        <div class="field"><label>અરજીની વિગત (બોલીને પણ લખી શકાય)</label><div class="input-wrap"><textarea id="d-body" oninput="renderDoc()">સવિનય જણાવવાનું કે મારું બચત ખાતું આપની શાખામાં ચાલે છે. મારો જૂનો મોબાઇલ નંબર બંધ થઈ ગયો હોવાથી મારા ખાતામાં નવો મોબાઇલ નંબર લિંક કરી આપવા નમ્ર વિનંતી છે. આ સાથે મારા આધાર કાર્ડ અને પાસબુકની નકલ જોડેલ છે.</textarea><button class="mic-btn" onclick="dictate('d-body', this, renderDoc)">🎙️</button></div></div>
       </div>
+
       <div class="card">
-        <div class="card-title"><span>અરજી પ્રીવ્યુ</span></div>
+        <div class="card-title"><span>અરજી A4 પ્રીવ્યુ</span></div>
         <div class="preview-wrap" id="wrap-doc">
           <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
           <div class="a4-doc" id="out-doc"></div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-black" onclick="unlockTool('doc', 19)">✅ Demo UPI Pay (₹19)</button>
-          <button class="btn btn-outline" onclick="downloadPDF('out-doc', 'application.pdf', 'doc')">📄 HD PDF</button>
+          <button class="btn btn-black" onclick="unlockTool('doc', 19)">✅ ₹19 અનલોક (Demo)</button>
+          <button class="btn btn-indigo" onclick="unlockLifetime()">👑 ₹149 લાઇફટાઇમ</button>
+          <button class="btn btn-green" onclick="downloadPDF('out-doc', 'application.pdf', 'doc')">📄 HD PDF</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TOOL 5: AI RESUME ==================== -->
+    <!-- ==================== TOOL 5: AI RESUME STUDIO ==================== -->
     <section id="tool-resume" class="grid hidden">
       <div class="card">
-        <div class="card-title"><span>AI Resume મેકર (ATS-Ready)</span><span class="price-badge">₹49</span></div>
+        <div class="card-title"><span>💼 AI Resume સ્ટુડિયો (ATS-Ready)</span><span class="price-badge">₹49 / ₹149 Pass</span></div>
+        <div class="field">
+          <label>Resume ડિઝાઇન સ્ટાઇલ</label>
+          <div class="chip-row" id="r-style-chips">
+            <button class="chip active" onclick="setResStyle('classic', this)">Classic Executive</button>
+            <button class="chip" onclick="setResStyle('modern', this)">Modern Accent</button>
+            <button class="chip" onclick="setResStyle('minimal', this)">Clean Minimal</button>
+          </div>
+        </div>
         <div class="row2">
           <div class="field"><label>Full Name</label><input type="text" id="r-name" value="Sudhir Patel" oninput="renderResume()" /></div>
           <div class="field"><label>Job Role</label><input type="text" id="r-role" value="Full Stack Developer" oninput="renderResume()" /></div>
         </div>
-        <div class="field"><label>Contact</label><input type="text" id="r-contact" value="+91 98765 43210 | sudhir@email.com | Surat, Gujarat" oninput="renderResume()" /></div>
-        <div class="field"><label>Summary</label><textarea id="r-sum" oninput="renderResume()">Detail-oriented developer with strong skills in Python, JavaScript, and mobile-first web apps.</textarea></div>
-        <div class="field"><label>Skills</label><input type="text" id="r-skills" value="Python, JavaScript, HTML/CSS, React, GitHub, Firebase" oninput="renderResume()" /></div>
-        <div class="field"><label>Experience / Projects</label><textarea id="r-exp" oninput="renderResume()">Built Smart Seva Hub PWA with 5 digital document tools and UPI integration.</textarea></div>
-        <button class="btn btn-outline" style="width:100%" onclick="enhanceResume()">✨ AI થી પ્રોફેશનલ સુધારો</button>
+        <div class="field"><label>Contact (Phone | Email | City)</label><input type="text" id="r-contact" value="+91 98765 43210 | sudhir@email.com | Surat, Gujarat" oninput="renderResume()" /></div>
+        <div class="field"><label>Education</label><input type="text" id="r-edu" value="B.E. Computer Engineering — GTU (2023)" oninput="renderResume()" /></div>
+        <div class="field"><label>Professional Summary</label><textarea id="r-sum" oninput="renderResume()">Detail-oriented developer with strong skills in Python, JavaScript, and mobile-first web applications.</textarea></div>
+        <div class="field"><label>Skills (comma separated)</label><input type="text" id="r-skills" value="Python, JavaScript, HTML5/CSS3, React, GitHub, Firebase, SQL" oninput="renderResume()" /></div>
+        <div class="field"><label>Experience / Projects</label><textarea id="r-exp" oninput="renderResume()">• Built Smart Seva Hub PWA with 5 interactive utility tools and UPI checkout workflow.
+• Automated daily business workflows using Python scripts and cloud hosting.</textarea></div>
+        <button class="btn btn-outline" style="width:100%" onclick="enhanceResume()">✨ AI થી પ્રોફેશનલ સુધારો (AI Enhance)</button>
       </div>
+
       <div class="card">
-        <div class="card-title"><span>ATS Resume પ્રીવ્યુ</span></div>
+        <div class="card-title"><span>ATS Resume A4 પ્રીવ્યુ</span></div>
         <div class="preview-wrap" id="wrap-resume">
           <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
-          <div class="a4-doc resume-doc" id="out-resume"></div>
+          <div class="a4-doc resume-classic" id="out-resume"></div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-black" onclick="unlockTool('resume', 49)">✅ Demo UPI Pay (₹49)</button>
-          <button class="btn btn-outline" onclick="downloadPDF('out-resume', 'resume.pdf', 'resume')">📄 HD PDF</button>
+          <button class="btn btn-black" onclick="unlockTool('resume', 49)">✅ ₹49 અનલોક (Demo)</button>
+          <button class="btn btn-indigo" onclick="unlockLifetime()">👑 ₹149 લાઇફટાઇમ</button>
+          <button class="btn btn-green" onclick="downloadPDF('out-resume', 'ats-resume.pdf', 'resume')">📄 HD A4 PDF</button>
         </div>
       </div>
     </section>
@@ -949,179 +970,104 @@
     let unlocked = { biodata: false, passport: false, kankotri: false, doc: false, resume: false };
     let bioPhoto = '';
     let ppPhoto = '';
-
-    // ========== BIODATA STUDIO CONFIG ==========
-    const BIO_TEMPLATES = [
-      { id: 'gold', name: '👑 શાહી ગોલ્ડ મંડલા', bg: '#fffdf5', text: '#291a0b', accent: '#b45309', secBg: '#fef3c7', border: '#b45309' },
-      { id: 'maroon', name: '❤️ રોયલ મરૂન શાહી', bg: 'linear-gradient(160deg,#4c0519,#7f1d1d)', text: '#fffbeb', accent: '#facc15', secBg: 'rgba(250,204,21,0.16)', border: '#eab308' },
-      { id: 'peacock', name: '🦚 મોરપીંછ રોયલ બ્લુ', bg: 'linear-gradient(160deg,#0f172a,#1e3a8a)', text: '#f8fafc', accent: '#fde047', secBg: 'rgba(253,224,71,0.15)', border: '#eab308' },
-      { id: 'emerald', name: '🌿 એમેરાલ્ડ શાહી ગ્રીન', bg: 'linear-gradient(160deg,#064e3b,#065f46)', text: '#ecfdf5', accent: '#fcd34d', secBg: 'rgba(252,211,77,0.15)', border: '#f59e0b' },
-      { id: 'rose', name: '🌸 આઇવરી રોઝ ગોલ્ડ', bg: '#fff5f7', text: '#4a1224', accent: '#be185d', secBg: '#fce7f3', border: '#db2777' },
-      { id: 'toran', name: '🏮 ગુજરાતી તોરણ સ્પેશિયલ', bg: '#fffaf0', text: '#431407', accent: '#c2410c', secBg: '#ffedd5', border: '#ea580c' },
-      { id: 'purple', name: '🏛️ રોયલ પર્પલ મહેફિલ', bg: 'linear-gradient(160deg,#2e1065,#581c87)', text: '#faf5ff', accent: '#fde047', secBg: 'rgba(253,224,71,0.16)', border: '#facc15' },
-      { id: 'classic', name: '🖤 મોર્ડન ક્લાસિક બ્લેક', bg: '#ffffff', text: '#111827', accent: '#111827', secBg: '#f3f4f6', border: '#111827' }
-    ];
-
-    const ACCENT_PRESETS = ['#b45309', '#991b1b', '#be185d', '#c2410c', '#065f46', '#1e3a8a', '#facc15', '#111827'];
-    let bioState = {
-      tpl: BIO_TEMPLATES[0],
-      customAccent: null,
-      symbol: 'ganesh',
-      photoShape: 'arch',
-      customFields: [{ label: 'શોખ (Hobbies)', val: 'વાંચન, પ્રવાસ, સંગીત' }]
-    };
-
-    const GANESH_SVG = (color) => `
-      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="32" cy="32" r="29" stroke="${color}" stroke-width="2" stroke-dasharray="3 2" opacity="0.7"/>
-        <path d="M32 10C25 10 21 15 21 21C16 21 13 25 14 30C15 34 19 35 22 34C22 39 26 42 30 43C33 44 36 45 36 48C36 51 33 52 30 51C28 50 27 48 27 48" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M43 21C48 21 51 25 50 30C49 34 45 35 42 34C42 28 40 23 36 19" stroke="${color}" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="28" cy="23" r="2" fill="${color}"/>
-        <circle cx="36" cy="23" r="2" fill="${color}"/>
-        <path d="M26 14H38" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="32" cy="18" r="1.8" fill="${color}"/>
-      </svg>`;
-
-    const CORNER_SVG = (color) => `
-      <svg class="corner-svg" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4 46V12C4 7.5 7.5 4 12 4H46" stroke="${color}" stroke-width="2.6"/>
-        <path d="M10 38V14C10 11.8 11.8 10 14 10H38" stroke="${color}" stroke-width="1.3" opacity="0.8"/>
-        <circle cx="14" cy="14" r="3" fill="${color}"/>
-        <path d="M14 14L24 24" stroke="${color}" stroke-width="1.2" opacity="0.7"/>
-      </svg>`;
-
-    const TORAN_SVG = (color) => `
-      <svg class="toran-bar" viewBox="0 0 360 26" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0 2 Q30 22 60 2 Q90 22 120 2 Q150 22 180 2 Q210 22 240 2 Q270 22 300 2 Q330 22 360 2" fill="none" stroke="${color}" stroke-width="2.2"/>
-        <circle cx="30" cy="15" r="3.5" fill="${color}"/><circle cx="90" cy="15" r="3.5" fill="${color}"/>
-        <circle cx="150" cy="15" r="3.5" fill="${color}"/><circle cx="210" cy="15" r="3.5" fill="${color}"/>
-        <circle cx="270" cy="15" r="3.5" fill="${color}"/><circle cx="330" cy="15" r="3.5" fill="${color}"/>
-      </svg>`;
-
-    function switchBioTab(pane, btn) {
-      ['theme', 'details', 'photo'].forEach(p => {
-        document.getElementById('bio-pane-' + p).classList.toggle('hidden', p !== pane);
-      });
-      document.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-
-    function initBioStudioUI() {
-      // 8 Templates Grid
-      const grid = document.getElementById('bio-tpl-grid');
-      grid.innerHTML = BIO_TEMPLATES.map(t => `
-        <div class="bio-tpl-card ${t.id === bioState.tpl.id ? 'active' : ''}" onclick="selectBioTpl('${t.id}')">
-          <div class="bio-tpl-preview" style="background:${t.bg};color:${t.accent};border:2px solid ${t.border}">
-            ॥ શુભ ॥
-          </div>
-          <div class="bio-tpl-name">${t.name}</div>
-        </div>
-      `).join('');
-
-      // Accent Dots
-      const dots = document.getElementById('bio-accent-dots');
-      dots.innerHTML = ACCENT_PRESETS.map(c => `
-        <div class="cdot ${(bioState.customAccent || bioState.tpl.accent) === c ? 'active' : ''}"
-             style="background:${c}" onclick="setBioAccent('${c}')"></div>
-      `).join('') + `<button class="f-btn" onclick="setBioAccent(null)">Auto</button>`;
-
-      renderCustomBioInputs();
-    }
-
-    function selectBioTpl(id) {
-      bioState.tpl = BIO_TEMPLATES.find(t => t.id === id);
-      bioState.customAccent = null;
-      initBioStudioUI();
-      renderBio();
-    }
-
-    function setBioAccent(c) {
-      bioState.customAccent = c;
-      initBioStudioUI();
-      renderBio();
-    }
-
-    function setBioSymbol(sym, btn) {
-      bioState.symbol = sym;
-      document.querySelectorAll('#symbol-chips .chip').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderBio();
-    }
-
-    function applyMantraPreset() {
-      document.getElementById('b-mantra').value = document.getElementById('b-mantra-preset').value;
-      renderBio();
-    }
-
-    function setPhotoShape(sh, btn) {
-      bioState.photoShape = sh;
-      document.querySelectorAll('#shape-chips .chip').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderBio();
-    }
-
-    function clearBioPhoto() {
-      bioPhoto = '';
-      renderBio();
-    }
-
-    function addCustomBioField() {
-      bioState.customFields.push({ label: 'નવી વિગત', val: '' });
-      renderCustomBioInputs();
-      renderBio();
-    }
-
-    function removeCustomBioField(idx) {
-      bioState.customFields.splice(idx, 1);
-      renderCustomBioInputs();
-      renderBio();
-    }
-
-    function updateCustomBioField(idx, key, value) {
-      bioState.customFields[idx][key] = value;
-      renderBio();
-    }
-
-    function renderCustomBioInputs() {
-      const box = document.getElementById('custom-bio-list');
-      box.innerHTML = bioState.customFields.map((f, i) => `
-        <div class="custom-row">
-          <input type="text" placeholder="શીર્ષક (દા.ત. અપેક્ષા)" value="${escapeHtml(f.label)}" oninput="updateCustomBioField(${i}, 'label', this.value)" />
-          <input type="text" placeholder="વિગત લખો" value="${escapeHtml(f.val)}" oninput="updateCustomBioField(${i}, 'val', this.value)" />
-          <button class="del-btn" onclick="removeCustomBioField(${i})">✕</button>
-        </div>
-      `).join('');
-    }
+    let kanPhoto = '';
+    let kanPhotoShape = 'arch';
+    let resStyle = 'classic';
 
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    // Gujarati / English Voice Input (Web Speech API)
-    function dictate(inputId, btn) {
+    function switchTool(name, btn) {
+      document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tool-' + name).classList.remove('hidden');
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function switchSubTab(prefix, pane, btn) {
+      const container = document.getElementById(prefix + '-subtabs');
+      container.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[id^="' + prefix + '-pane-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById(prefix + '-pane-' + pane).classList.remove('hidden');
+    }
+
+    function loadPhoto(e, target) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (target === 'bio') { bioPhoto = reader.result; renderBio(); }
+        if (target === 'pp') { ppPhoto = reader.result; renderPassport(); }
+        if (target === 'kan') { kanPhoto = reader.result; renderKankotri(); }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function dictate(inputId, btn, callback) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        alert('તમારા બ્રાઉઝરમાં વોઇસ ટાઇપિંગ સપોર્ટ નથી. કૃપા કરી Chrome વાપરો.');
-        return;
-      }
+      if (!SR) { alert('તમારા બ્રાઉઝરમાં વોઇસ ટાઇપિંગ સપોર્ટ નથી. Chrome વાપરો.'); return; }
       const rec = new SR();
       rec.lang = lang === 'gu' ? 'gu-IN' : 'en-IN';
       rec.interimResults = false;
       btn.classList.add('listening');
       rec.onresult = (e) => {
         const txt = e.results[0][0].transcript;
-        document.getElementById(inputId).value = txt;
-        renderBio();
+        const el = document.getElementById(inputId);
+        el.value = el.tagName === 'TEXTAREA' && el.value ? (el.value + ' ' + txt) : txt;
+        if (callback) callback();
       };
       rec.onend = () => btn.classList.remove('listening');
       rec.onerror = () => btn.classList.remove('listening');
       rec.start();
     }
 
-    function kvRow(k, v) {
-      if (!v || !v.trim()) return '';
-      return `<div class="bio-kv"><span class="bio-k">${escapeHtml(k)}</span><span class="bio-colon">:</span><span class="bio-v">${escapeHtml(v)}</span></div>`;
+    // Ornamental SVGs
+    const GANESH_SVG = (color) => `<svg width="36" height="36" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="29" stroke="${color}" stroke-width="2" stroke-dasharray="3 2" opacity="0.75"/><path d="M32 10C25 10 21 15 21 21C16 21 13 25 14 30C15 34 19 35 22 34C22 39 26 42 30 43C33 44 36 45 36 48C36 51 33 52 30 51C28 50 27 48 27 48" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/><path d="M43 21C48 21 51 25 50 30C49 34 45 35 42 34C42 28 40 23 36 19" stroke="${color}" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="23" r="2" fill="${color}"/><circle cx="36" cy="23" r="2" fill="${color}"/><path d="M26 14H38" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="18" r="1.8" fill="${color}"/></svg>`;
+    const CORNER_SVG = (color, cls) => `<svg class="corner-svg ${cls}" viewBox="0 0 50 50" fill="none"><path d="M4 46V12C4 7.5 7.5 4 12 4H46" stroke="${color}" stroke-width="2.6"/><path d="M10 38V14C10 11.8 11.8 10 14 10H38" stroke="${color}" stroke-width="1.3" opacity="0.8"/><circle cx="14" cy="14" r="3" fill="${color}"/></svg>`;
+    const TORAN_SVG = (color) => `<svg class="toran-bar" viewBox="0 0 360 26" preserveAspectRatio="none"><path d="M0 2 Q30 22 60 2 Q90 22 120 2 Q150 22 180 2 Q210 22 240 2 Q270 22 300 2 Q330 22 360 2" fill="none" stroke="${color}" stroke-width="2.2"/><circle cx="30" cy="15" r="3.5" fill="${color}"/><circle cx="90" cy="15" r="3.5" fill="${color}"/><circle cx="150" cy="15" r="3.5" fill="${color}"/><circle cx="210" cy="15" r="3.5" fill="${color}"/><circle cx="270" cy="15" r="3.5" fill="${color}"/><circle cx="330" cy="15" r="3.5" fill="${color}"/></svg>`;
+
+    // ========== 1. BIODATA STUDIO ==========
+    const BIO_TEMPLATES = [
+      { id: 'gold', name: '👑 શાહી ગોલ્ડ મંડલા', bg: '#fffdf5', text: '#291a0b', accent: '#b45309', secBg: '#fef3c7', border: '#b45309' },
+      { id: 'maroon', name: '❤️ રોયલ મરૂન શાહી', bg: 'linear-gradient(160deg,#4c0519,#7f1d1d)', text: '#fffbeb', accent: '#facc15', secBg: 'rgba(250,204,21,0.16)', border: '#eab308' },
+      { id: 'peacock', name: '🦚 મોરપીંછ રોયલ બ્લુ', bg: 'linear-gradient(160deg,#0f172a,#1e3a8a)', text: '#f8fafc', accent: '#fde047', secBg: 'rgba(253,224,71,0.15)', border: '#eab308' },
+      { id: 'emerald', name: '🌿 એમેરાલ્ડ શાહી ગ્રીન', bg: 'linear-gradient(160deg,#064e3b,#065f46)', text: '#ecfdf5', accent: '#fcd34d', secBg: 'rgba(252,211,77,0.15)', border: '#f59e0b' },
+      { id: 'rose', name: '🌸 આઇવરી રોઝ ગોલ્ડ', bg: '#fff5f7', text: '#4a1224', accent: '#be185d', secBg: '#fce7f3', border: '#db2777' },
+      { id: 'toran', name: '🏮 ગુજરાતી તોરણ', bg: '#fffaf0', text: '#431407', accent: '#c2410c', secBg: '#ffedd5', border: '#ea580c' },
+      { id: 'purple', name: '🏛️ રોયલ પર્પલ', bg: 'linear-gradient(160deg,#2e1065,#581c87)', text: '#faf5ff', accent: '#fde047', secBg: 'rgba(253,224,71,0.16)', border: '#facc15' },
+      { id: 'classic', name: '🖤 મોર્ડન બ્લેક', bg: '#ffffff', text: '#111827', accent: '#111827', secBg: '#f3f4f6', border: '#111827' }
+    ];
+    const ACCENT_PRESETS = ['#b45309', '#991b1b', '#be185d', '#c2410c', '#065f46', '#1e3a8a', '#facc15', '#111827'];
+    let bioState = { tpl: BIO_TEMPLATES[0], customAccent: null, symbol: 'ganesh', photoShape: 'arch', customFields: [{ label: 'શોખ', val: 'વાંચન, પ્રવાસ, સંગીત' }] };
+
+    function initBioStudioUI() {
+      document.getElementById('bio-tpl-grid').innerHTML = BIO_TEMPLATES.map(t => `
+        <div class="bio-tpl-card ${t.id === bioState.tpl.id ? 'active' : ''}" onclick="selectBioTpl('${t.id}')">
+          <div class="bio-tpl-preview" style="background:${t.bg};color:${t.accent};border:2px solid ${t.border}">॥ શુભ ॥</div>
+          <div class="bio-tpl-name">${t.name}</div>
+        </div>`).join('');
+      document.getElementById('bio-accent-dots').innerHTML = ACCENT_PRESETS.map(c => `
+        <div class="cdot ${(bioState.customAccent || bioState.tpl.accent) === c ? 'active' : ''}" style="background:${c}" onclick="bioState.customAccent='${c}';initBioStudioUI();renderBio()"></div>
+      `).join('') + `<button class="f-btn" onclick="bioState.customAccent=null;initBioStudioUI();renderBio()">Auto</button>`;
+      renderCustomBioInputs();
     }
+    function selectBioTpl(id) { bioState.tpl = BIO_TEMPLATES.find(t => t.id === id); bioState.customAccent = null; initBioStudioUI(); renderBio(); }
+    function setBioSymbol(sym, btn) { bioState.symbol = sym; document.querySelectorAll('#symbol-chips .chip').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderBio(); }
+    function setPhotoShape(sh, btn) { bioState.photoShape = sh; document.querySelectorAll('#shape-chips .chip').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderBio(); }
+    function addCustomBioField() { bioState.customFields.push({ label: 'નવી વિગત', val: '' }); renderCustomBioInputs(); renderBio(); }
+    function removeCustomBioField(i) { bioState.customFields.splice(i, 1); renderCustomBioInputs(); renderBio(); }
+    function updateCustomBioField(i, k, v) { bioState.customFields[i][k] = v; renderBio(); }
+    function renderCustomBioInputs() {
+      document.getElementById('custom-bio-list').innerHTML = bioState.customFields.map((f, i) => `
+        <div class="custom-row">
+          <input type="text" value="${escapeHtml(f.label)}" oninput="updateCustomBioField(${i},'label',this.value)" />
+          <input type="text" value="${escapeHtml(f.val)}" oninput="updateCustomBioField(${i},'val',this.value)" />
+          <button class="del-btn" onclick="removeCustomBioField(${i})">✕</button>
+        </div>`).join('');
+    }
+    function kvRow(k, v) { return v && v.trim() ? `<div class="bio-kv"><span class="bio-k">${escapeHtml(k)}</span><span class="bio-colon">:</span><span class="bio-v">${escapeHtml(v)}</span></div>` : ''; }
 
     function renderBio() {
       const t = bioState.tpl;
@@ -1132,55 +1078,20 @@
       const pos = document.getElementById('b-pos').value;
       const showToran = document.getElementById('b-show-toran').checked;
       const showMosal = document.getElementById('b-show-mosal').checked;
-
       document.getElementById('lbl-fsize').textContent = fsize + 'px';
       document.getElementById('lbl-zoom').textContent = zoom + '%';
       document.getElementById('lbl-pos').textContent = pos + '%';
 
-      let symHtml = '';
-      if (bioState.symbol === 'ganesh') symHtml = GANESH_SVG(accent);
-      else if (bioState.symbol === 'swastik') symHtml = `<div style="font-size:26px;font-weight:800;color:${accent};line-height:1">卐</div>`;
-      else if (bioState.symbol === 'om') symHtml = `<div style="font-size:26px;font-weight:800;color:${accent};line-height:1">🕉️</div>`;
-
-      const labels = lang === 'gu'
-        ? {
-            s1: 'વ્યક્તિગત વિગત', s2: 'પારિવારિક વિગત', s3: 'મોસાળ પક્ષ & સંપર્ક',
-            name: 'નામ', dob: 'જન્મ તારીખ', time: 'જન્મ સમય', place: 'જન્મ સ્થળ',
-            rashi: 'રાશિ / નક્ષત્ર', height: 'ઊંચાઈ / વજન', caste: 'જ્ઞાતિ / ગોત્ર',
-            edu: 'અભ્યાસ', job: 'વ્યવસાય / નોકરી', inc: 'વાર્ષિક આવક',
-            father: 'પિતાનું નામ', fjob: 'પિતાનો વ્યવસાય', mother: 'માતાનું નામ',
-            sib: 'ભાઈ - બહેન', native: 'મૂળ વતન',
-            mama: 'મામાનું નામ', mcity: 'મોસાળ ગામ', phone: 'મોબાઇલ નંબર', addr: 'સરનામું'
-          }
-        : {
-            s1: 'Personal Details', s2: 'Family Details', s3: 'Maternal (Mosal) & Contact',
-            name: 'Full Name', dob: 'Date of Birth', time: 'Birth Time', place: 'Birth Place',
-            rashi: 'Rashi / Nakshatra', height: 'Height & Weight', caste: 'Caste / Gotra',
-            edu: 'Education', job: 'Occupation', inc: 'Annual Income',
-            father: 'Father Name', fjob: 'Father Occupation', mother: 'Mother Name',
-            sib: 'Siblings', native: 'Native Place',
-            mama: 'Maternal Uncle', mcity: 'Mosal City', phone: 'Contact No.', addr: 'Address'
-          };
-
+      let symHtml = bioState.symbol === 'ganesh' ? GANESH_SVG(accent) : (bioState.symbol === 'swastik' ? `<div style="font-size:24px;font-weight:800;color:${accent}">卐</div>` : (bioState.symbol === 'om' ? `<div style="font-size:24px;color:${accent}">🕉️</div>` : ''));
+      const L = lang === 'gu'
+        ? { s1:'વ્યક્તિગત વિગત', s2:'પારિવારિક વિગત', s3:'મોસાળ પક્ષ & સંપર્ક', name:'નામ', dob:'જન્મ તારીખ', time:'જન્મ સમય', place:'જન્મ સ્થળ', rashi:'રાશિ / નક્ષત્ર', height:'ઊંચાઈ / વજન', caste:'જ્ઞાતિ / ગોત્ર', edu:'અભ્યાસ', job:'વ્યવસાય / નોકરી', inc:'વાર્ષિક આવક', father:'પિતાનું નામ', fjob:'પિતાનો વ્યવસાય', mother:'માતાનું નામ', sib:'ભાઈ - બહેન', native:'મૂળ વતન', mama:'મામાનું નામ', mcity:'મોસાળ ગામ', phone:'મોબાઇલ નંબર', addr:'સરનામું' }
+        : { s1:'Personal Details', s2:'Family Details', s3:'Mosal & Contact', name:'Full Name', dob:'Date of Birth', time:'Birth Time', place:'Birth Place', rashi:'Rashi', height:'Height & Weight', caste:'Caste / Gotra', edu:'Education', job:'Occupation', inc:'Annual Income', father:'Father Name', fjob:'Father Business', mother:'Mother Name', sib:'Siblings', native:'Native Place', mama:'Maternal Uncle', mcity:'Mosal City', phone:'Contact No.', addr:'Address' };
       const g = (id) => document.getElementById(id).value;
-      const photoHtml = bioPhoto ? `
-        <div class="bio-photo-box shape-${bioState.photoShape}" style="border:2.5px solid ${accent}">
-          <img src="${bioPhoto}" style="transform:scale(${zoom / 100});object-position:center ${pos}%" />
-        </div>` : '';
-
-      const customHtml = bioState.customFields.map(f => kvRow(f.label, f.val)).join('');
-
+      const photoHtml = bioPhoto ? `<div class="bio-photo-box shape-${bioState.photoShape}" style="border:2.5px solid ${accent}"><img src="${bioPhoto}" style="transform:scale(${zoom/100});object-position:center ${pos}%" /></div>` : '';
       const el = document.getElementById('out-biodata');
-      el.style.background = t.bg;
-      el.style.color = t.text;
-      el.style.fontSize = fsize + 'px';
-      el.style.border = `5px double ${borderCol}`;
-
+      el.style.background = t.bg; el.style.color = t.text; el.style.fontSize = fsize + 'px'; el.style.border = `5px double ${borderCol}`;
       el.innerHTML = `
-        ${showToran ? CORNER_SVG(accent).replace('class="corner-svg"', 'class="corner-svg c-tl"') : ''}
-        ${showToran ? CORNER_SVG(accent).replace('class="corner-svg"', 'class="corner-svg c-tr"') : ''}
-        ${showToran ? CORNER_SVG(accent).replace('class="corner-svg"', 'class="corner-svg c-bl"') : ''}
-        ${showToran ? CORNER_SVG(accent).replace('class="corner-svg"', 'class="corner-svg c-br"') : ''}
+        ${showToran ? CORNER_SVG(accent,'c-tl') + CORNER_SVG(accent,'c-tr') + CORNER_SVG(accent,'c-bl') + CORNER_SVG(accent,'c-br') : ''}
         <div class="bio-inner-frame" style="border:1.2px solid ${borderCol}66">
           ${showToran ? TORAN_SVG(accent) : ''}
           <div class="bio-top-header" style="border-color:${accent}66">
@@ -1188,186 +1099,261 @@
             <div class="bio-mantra" style="color:${accent}">${escapeHtml(g('b-mantra'))}</div>
             <div class="bio-main-title" style="color:${accent}">${escapeHtml(g('b-title'))}</div>
           </div>
-
-          <div class="bio-sec-title" style="background:${t.secBg};color:${accent}">${labels.s1}</div>
-          <div class="bio-hero-row">
-            <div class="bio-hero-info">
-              ${kvRow(labels.name, g('b-name'))}
-              ${kvRow(labels.dob, g('b-dob'))}
-              ${kvRow(labels.time, g('b-time'))}
-              ${kvRow(labels.place, g('b-place'))}
-              ${kvRow(labels.rashi, g('b-rashi'))}
-            </div>
-            ${photoHtml}
-          </div>
-          ${kvRow(labels.height, g('b-height'))}
-          ${kvRow(labels.caste, g('b-caste'))}
-          ${kvRow(labels.edu, g('b-edu'))}
-          ${kvRow(labels.job, g('b-job'))}
-          ${kvRow(labels.inc, g('b-income'))}
-          ${customHtml}
-
-          <div class="bio-sec-title" style="background:${t.secBg};color:${accent}">${labels.s2}</div>
-          ${kvRow(labels.father, g('b-father'))}
-          ${kvRow(labels.fjob, g('b-fjob'))}
-          ${kvRow(labels.mother, g('b-mother'))}
-          ${kvRow(labels.sib, g('b-sib'))}
-          ${kvRow(labels.native, g('b-native'))}
-
-          <div class="bio-sec-title" style="background:${t.secBg};color:${accent}">${labels.s3}</div>
-          ${showMosal ? kvRow(labels.mama, g('b-mama')) : ''}
-          ${showMosal ? kvRow(labels.mcity, g('b-mosal-city')) : ''}
-          ${kvRow(labels.phone, g('b-phone'))}
-          ${kvRow(labels.addr, g('b-addr'))}
-        </div>
-      `;
+          <div class="bio-sec-title" style="background:${t.secBg};color:${accent}">${L.s1}</div>
+          <div class="bio-hero-row"><div class="bio-hero-info">
+            ${kvRow(L.name, g('b-name'))}${kvRow(L.dob, g('b-dob'))}${kvRow(L.time, g('b-time'))}${kvRow(L.place, g('b-place'))}${kvRow(L.rashi, g('b-rashi'))}
+          </div>${photoHtml}</div>
+          ${kvRow(L.height, g('b-height'))}${kvRow(L.caste, g('b-caste'))}${kvRow(L.edu, g('b-edu'))}${kvRow(L.job, g('b-job'))}${kvRow(L.inc, g('b-income'))}
+          ${bioState.customFields.map(f => kvRow(f.label, f.val)).join('')}
+          <div class="bio-sec-title" style="background:${t.secBg};color:${accent}">${L.s2}</div>
+          ${kvRow(L.father, g('b-father'))}${kvRow(L.fjob, g('b-fjob'))}${kvRow(L.mother, g('b-mother'))}${kvRow(L.sib, g('b-sib'))}${kvRow(L.native, g('b-native'))}
+          <div class="bio-sec-title" style="background:${t.secBg};color:${accent}">${L.s3}</div>
+          ${showMosal ? kvRow(L.mama, g('b-mama')) + kvRow(L.mcity, g('b-mosal-city')) : ''}
+          ${kvRow(L.phone, g('b-phone'))}${kvRow(L.addr, g('b-addr'))}
+        </div>`;
     }
 
-    // ========== OTHER 4 TOOLS ==========
+    // ========== 2. PREMIUM 3D KANKOTRI STUDIO ==========
     const TEMPLATES = [
-      { id: 1, cat: 'normal', name: 'સાદી શુભ કંકોત્રી', price: 29, bg: '#fff8f1', color: '#7c2d12', mode: 'flat' },
-      { id: 2, cat: 'normal', name: 'શુભ વાસ્તુ / ગૃહ પ્રવેશ', price: 29, bg: '#fefce8', color: '#854d0e', mode: 'flat' },
-      { id: 3, cat: 'normal', name: 'જન્મદિવસ આમંત્રણ', price: 39, bg: '#eff6ff', color: '#1e3a8a', mode: 'flat' },
-      { id: 4, cat: 'normal', name: 'દુકાન / ઓફિસ ઉદ્ઘાટન', price: 39, bg: '#f0fdf4', color: '#14532d', mode: 'flat' },
-      { id: 5, cat: 'normal', name: 'શુભ સગાઈ કાર્ડ', price: 49, bg: '#fdf2f8', color: '#831843', mode: 'flat' },
-      { id: 6, cat: 'premium', name: 'શાહી મરૂન & ગોલ્ડ', price: 99, bg: 'linear-gradient(135deg,#4c0519,#881337)', color: '#fef08a', mode: 'flat' },
-      { id: 7, cat: 'premium', name: 'એમેરાલ્ડ રોયલ', price: 119, bg: 'linear-gradient(135deg,#064e3b,#047857)', color: '#fde68a', mode: 'flat' },
-      { id: 8, cat: 'premium', name: 'આઇવરી રોઝ ગોલ્ડ', price: 129, bg: 'linear-gradient(135deg,#fff1f2,#ffe4e6)', color: '#881337', mode: 'flat' },
-      { id: 9, cat: 'premium', name: 'રોયલ નેવી મહેફિલ', price: 149, bg: 'linear-gradient(135deg,#0f172a,#1e3a8a)', color: '#fde047', mode: 'flat' },
-      { id: 10, cat: 'live3d', name: '📜 3D શાહી ફરમાન', price: 199, bg: 'linear-gradient(135deg,#451a03,#78350f)', color: '#fef08a', mode: 'scroll' },
-      { id: 11, cat: 'live3d', name: '📖 3D શાહી બુક', price: 249, bg: 'linear-gradient(135deg,#3b0764,#6b21a8)', color: '#fef08a', mode: 'book' },
-      { id: 12, cat: 'live3d', name: '🚪 3D શાહી દરવાજા', price: 299, bg: 'linear-gradient(135deg,#4c0519,#7f1d1d)', color: '#fde047', mode: 'doors' }
+      { id: 1, cat: 'normal', name: 'સાદી શુભ કંકોત્રી', price: 29, bg: '#fff8f1', color: '#7c2d12', accent: '#b45309', mode: 'flat' },
+      { id: 2, cat: 'normal', name: 'શુભ વાસ્તુ / ગૃહ પ્રવેશ', price: 29, bg: '#fefce8', color: '#854d0e', accent: '#ca8a04', mode: 'flat' },
+      { id: 3, cat: 'normal', name: 'જન્મદિવસ આમંત્રણ', price: 39, bg: '#eff6ff', color: '#1e3a8a', accent: '#2563eb', mode: 'flat' },
+      { id: 4, cat: 'normal', name: 'દુકાન / ઓફિસ ઉદ્ઘાટન', price: 39, bg: '#f0fdf4', color: '#14532d', accent: '#16a34a', mode: 'flat' },
+      { id: 5, cat: 'normal', name: 'શુભ સગાઈ કાર્ડ', price: 49, bg: '#fdf2f8', color: '#831843', accent: '#db2777', mode: 'flat' },
+      { id: 6, cat: 'premium', name: 'શાહી મરૂન & ગોલ્ડ', price: 99, bg: 'linear-gradient(150deg,#4c0519,#881337)', color: '#fef08a', accent: '#facc15', mode: 'flat' },
+      { id: 7, cat: 'premium', name: 'એમેરાલ્ડ રોયલ', price: 119, bg: 'linear-gradient(150deg,#064e3b,#047857)', color: '#fde68a', accent: '#fcd34d', mode: 'flat' },
+      { id: 8, cat: 'premium', name: 'આઇવરી રોઝ ગોલ્ડ', price: 129, bg: 'linear-gradient(150deg,#fff1f2,#ffe4e6)', color: '#881337', accent: '#be185d', mode: 'flat' },
+      { id: 9, cat: 'premium', name: 'રોયલ નેવી મહેફિલ', price: 149, bg: 'linear-gradient(150deg,#0f172a,#1e3a8a)', color: '#fde047', accent: '#facc15', mode: 'flat' },
+      { id: 10, cat: 'live3d', name: '📜 3D શાહી ફરમાન', price: 199, bg: 'linear-gradient(150deg,#451a03,#78350f)', color: '#fef08a', accent: '#facc15', mode: 'scroll' },
+      { id: 11, cat: 'live3d', name: '📖 3D શાહી બુક', price: 249, bg: 'linear-gradient(150deg,#3b0764,#6b21a8)', color: '#fef08a', accent: '#fde047', mode: 'book' },
+      { id: 12, cat: 'live3d', name: '🚪 3D શાહી દરવાજા', price: 299, bg: 'linear-gradient(150deg,#4c0519,#7f1d1d)', color: '#fde047', accent: '#facc15', mode: 'doors' }
     ];
     let currentTpl = TEMPLATES[11];
 
-    function setLang(l) {
-      lang = l;
-      document.getElementById('btn-gu').classList.toggle('active', l === 'gu');
-      document.getElementById('btn-en').classList.toggle('active', l === 'en');
-      document.getElementById('t-sub').textContent = l === 'gu' ? 'પ્રીમિયમ ડિજિટલ સ્ટુડિયો — ૫ સેવાઓ એક જ એપમાં' : 'Premium Digital Studio — 5 Tools in One App';
-      document.getElementById('tab-biodata').textContent = l === 'gu' ? '💍 લગ્ન બાયોડેટા સ્ટુડિયો' : '💍 Biodata Studio';
-      document.getElementById('tab-passport').textContent = l === 'gu' ? '🪪 પાસપોર્ટ ફોટો (₹19)' : '🪪 Passport Sheet (₹19)';
-      document.getElementById('tab-kankotri').textContent = l === 'gu' ? '✨ ડિજિટલ કંકોત્રી (₹29–₹299)' : '✨ Digital Kankotri (₹29–₹299)';
-      document.getElementById('tab-doc').textContent = l === 'gu' ? '📄 અરજી & ડોક્યુમેન્ટ (₹19)' : '📄 Application Maker (₹19)';
-      document.getElementById('tab-resume').textContent = l === 'gu' ? '💼 AI Resume (₹49)' : '💼 AI Resume (₹49)';
-      document.getElementById('b-title').value = l === 'gu' ? 'લગ્ન બાયોડેટા' : 'MARRIAGE BIODATA';
-      renderBio();
-    }
+    const EVENT_PRESETS = {
+      lagn: { ev: 'શુભ લગ્ન આમંત્રણ', names: 'ચિ. આરવ સંગ ચિ. કાવ્યા', msg: 'અમારા આંગણે આવેલા શુભ લગ્ન પ્રસંગે સહપરિવાર પધારી નવદંપતીને આશીર્વાદ આપવા ભાવભર્યું આમંત્રણ.', rows: [{ name: 'મંડપ મુહૂર્ત', time: 'સવારે ૮:૩૦ કલાકે' }, { name: 'રાસ-ગરબા', time: 'રાત્રે ૮:૩૦ કલાકે' }, { name: 'હસ્ત મેળાપ & ભોજન', time: 'સવારે ૧૧:૧૫ કલાકે' }] },
+      sagai: { ev: 'શુભ સગાઈ આમંત્રણ', names: 'ચિ. આરવ & ચિ. કાવ્યા', msg: 'બે પરિવારના શુભ મિલન પ્રસંગે સહપરિવાર પધારી શુભ આશીર્વાદ આપવા ભાવભર્યું આમંત્રણ.', rows: [{ name: 'શુભ સગાઈ વિધિ', time: 'સવારે ૧૦:૩૦ કલાકે' }, { name: 'સ્વરુચિ ભોજન', time: 'બપોરે ૧૨:૩૦ કલાકે' }] },
+      vastu: { ev: 'શુભ ગૃહ પ્રવેશ & વાસ્તુ પૂજન', names: 'શ્રી મહેશભાઈ પટેલ પરિવાર', msg: 'પરમ કૃપાળુ પરમાત્માની અસીમ કૃપાથી અમારા નૂતન નિવાસસ્થાનના વાસ્તુ પૂજન પ્રસંગે પધારવા આમંત્રણ.', rows: [{ name: 'વાસ્તુ પૂજન & હવન', time: 'સવારે ૮:૦૦ કલાકે' }, { name: 'મહાપ્રસાદ (ભોજન)', time: 'બપોરે ૧૨:૦૦ કલાકે' }] },
+      simant: { ev: 'શુભ સીમંત સંસ્કાર', names: 'અ.સૌ. કાવ્યાબેન & આરવભાઈ', msg: 'નાનકડા મહેમાનના આગમનની ખુશીમાં યોજાયેલ શુભ સીમંત પ્રસંગે પધારી આશીર્વાદ આપશો.', rows: [{ name: 'સીમંત વિધિ', time: 'સવારે ૧૦:૦૦ કલાકે' }, { name: 'સ્વરુચિ ભોજન', time: 'બપોરે ૧૨:૩૦ કલાકે' }] },
+      bday: { ev: 'જન્મદિવસ આમંત્રણ (Birthday)', names: 'માસ્ટર વિવાન (૧ વર્ષ)', msg: 'અમારા લાડલા વિવાનના પ્રથમ જન્મદિવસની ઉજવણીમાં આપ સૌને સહપરિવાર પધારવા સ્નેહભર્યું આમંત્રણ.', rows: [{ name: 'કેક કટિંગ & ગેમ્સ', time: 'સાંજે ૭:૦૦ કલાકે' }, { name: 'ડિનર પાર્ટી', time: 'રાત્રે ૮:૦૦ કલાકે' }] },
+      shop: { ev: 'શુભ ઉદ્ઘાટન આમંત્રણ', names: 'શ્રી ગણેશ એન્ટરપ્રાઇઝ', msg: 'અમારા નૂતન શો-રૂમના શુભ ઉદ્ઘાટન પ્રસંગે પધારી અમારો ઉત્સાહ વધારવા ભાવભર્યું આમંત્રણ.', rows: [{ name: 'રીબીન કટિંગ & પૂજન', time: 'સવારે ૯:૩૦ કલાકે' }, { name: 'અલ્પાહાર & મિલન', time: 'સવારે ૧૦:૩૦ થી ૧:૦૦' }] }
+    };
+    let kSchedule = JSON.parse(JSON.stringify(EVENT_PRESETS.lagn.rows));
 
-    function switchTool(name, btn) {
-      document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
-      document.getElementById('tool-' + name).classList.remove('hidden');
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    function applyKankotriEvent(key, btn) {
+      const p = EVENT_PRESETS[key];
+      document.querySelectorAll('#k-event-presets .chip').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      document.getElementById('k-evname').value = p.ev;
+      document.getElementById('k-names').value = p.names;
+      document.getElementById('k-msg').value = p.msg;
+      kSchedule = JSON.parse(JSON.stringify(p.rows));
+      renderKScheduleInputs();
+      renderKankotri();
     }
 
-    function loadPhoto(e, target) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (target === 'bio') { bioPhoto = reader.result; renderBio(); }
-        if (target === 'pp') { ppPhoto = reader.result; renderPassport(); }
-      };
-      reader.readAsDataURL(file);
+    function addKankotriRow() { kSchedule.push({ name: 'નવો પ્રસંગ', time: 'સમય લખો' }); renderKScheduleInputs(); renderKankotri(); }
+    function delKankotriRow(i) { kSchedule.splice(i, 1); renderKScheduleInputs(); renderKankotri(); }
+    function updKankotriRow(i, k, v) { kSchedule[i][k] = v; renderKankotri(); }
+    function renderKScheduleInputs() {
+      document.getElementById('k-schedule-list').innerHTML = kSchedule.map((r, i) => `
+        <div class="custom-row">
+          <input type="text" value="${escapeHtml(r.name)}" oninput="updKankotriRow(${i},'name',this.value)" />
+          <input type="text" value="${escapeHtml(r.time)}" oninput="updKankotriRow(${i},'time',this.value)" />
+          <button class="del-btn" onclick="delKankotriRow(${i})">✕</button>
+        </div>`).join('');
     }
-
-    function renderPassport() {
-      const count = parseInt(document.getElementById('pp-count').value, 10);
-      const bg = document.getElementById('pp-bg').value;
-      const el = document.getElementById('out-passport');
-      let html = '';
-      for (let i = 0; i < count; i++) {
-        html += `<div class="pp-item" style="background:${bg}">${ppPhoto ? `<img src="${ppPhoto}" />` : '<span>PHOTO</span>'}</div>`;
-      }
-      el.innerHTML = html;
+    function setKanPhotoShape(sh, btn) {
+      kanPhotoShape = sh;
+      document.querySelectorAll('#k-shape-chips .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderKankotri();
     }
 
     function filterTpl(cat, btn) {
       currentFilter = cat;
-      if (btn) {
-        document.querySelectorAll('.filter-row .f-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      }
-      const grid = document.getElementById('tpl-grid');
+      if (btn) { document.querySelectorAll('.filter-row .f-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
       const list = cat === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.cat === cat);
-      grid.innerHTML = list.map(t => `
+      document.getElementById('tpl-grid').innerHTML = list.map(t => `
         <div class="tpl-card ${t.id === currentTpl.id ? 'active' : ''}" onclick="selectTpl(${t.id})">
           <div class="tpl-swatch" style="background:${t.bg};color:${t.color}">₹${t.price}</div>
           <b>${t.name}</b>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
     function selectTpl(id) {
       currentTpl = TEMPLATES.find(t => t.id === id);
-      document.getElementById('k-price-badge').textContent = '₹' + currentTpl.price;
+      document.getElementById('k-price-badge').textContent = '₹' + currentTpl.price + ' / ₹149 Pass';
       document.getElementById('k-pay-btn').textContent = `✅ Demo UPI Pay (₹${currentTpl.price})`;
       document.getElementById('stage-3d').classList.remove('open');
       filterTpl(currentFilter);
       renderKankotri();
     }
 
+    function playMangalChime() {
+      if (!document.getElementById('k-music').checked) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.55);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.6);
+        });
+      } catch (e) {}
+    }
+
     function renderKankotri() {
       const card = document.getElementById('out-kankotri');
+      const showDecor = document.getElementById('k-toran').checked;
+      const accent = currentTpl.accent || currentTpl.color;
       card.style.background = currentTpl.bg;
       card.style.color = currentTpl.color;
+      card.style.borderColor = accent;
+
+      const photoHtml = kanPhoto ? `<div class="k-photo-wrap shape-${kanPhotoShape}" style="border-color:${accent}"><img src="${kanPhoto}" /></div>` : '';
+      const schedHtml = kSchedule.length ? `<div class="k-events-box">${kSchedule.map(r => `<div class="k-event-row"><b>${escapeHtml(r.name)}</b><span>${escapeHtml(r.time)}</span></div>`).join('')}</div>` : '';
+      const mapUrl = document.getElementById('k-map').value.trim();
+      const mapHtml = mapUrl ? `<a class="k-map-pill" href="${escapeHtml(mapUrl)}" target="_blank" onclick="event.stopPropagation()">📍 Google Maps લોકેશન જુઓ</a>` : '';
+
       card.innerHTML = `
-        <div style="font-size:13px;opacity:0.9;margin-bottom:8px">${escapeHtml(document.getElementById('k-title').value)}</div>
-        <div style="font-size:22px;font-weight:800;margin-bottom:10px">${escapeHtml(document.getElementById('k-names').value)}</div>
-        <div style="font-size:13px;line-height:1.6;margin-bottom:14px">${escapeHtml(document.getElementById('k-msg').value)}</div>
-        <div style="font-size:12.5px;font-weight:700;border-top:1px solid currentColor;padding-top:10px">
-          📅 ${escapeHtml(document.getElementById('k-date').value)}<br>📍 ${escapeHtml(document.getElementById('k-venue').value)}
+        ${showDecor ? CORNER_SVG(accent,'c-tl') + CORNER_SVG(accent,'c-tr') + CORNER_SVG(accent,'c-bl') + CORNER_SVG(accent,'c-br') : ''}
+        <div style="position:relative;z-index:2">
+          ${showDecor ? TORAN_SVG(accent) : ''}
+          ${showDecor ? `<div style="margin-bottom:4px">${GANESH_SVG(accent)}</div>` : ''}
+          <div style="font-size:12px;font-weight:700;opacity:0.9">${escapeHtml(document.getElementById('k-title').value)}</div>
+          <div style="font-size:13px;font-weight:800;letter-spacing:0.6px;margin:2px 0 6px">${escapeHtml(document.getElementById('k-evname').value)}</div>
+          ${photoHtml}
+          <div style="font-size:21px;font-weight:800;margin:4px 0 8px">${escapeHtml(document.getElementById('k-names').value)}</div>
+          <div style="font-size:12.5px;line-height:1.55;margin-bottom:8px">${escapeHtml(document.getElementById('k-msg').value)}</div>
+          ${schedHtml}
+          <div style="font-size:12.5px;font-weight:700;border-top:1px solid currentColor;padding-top:8px;margin-top:6px">
+            📅 ${escapeHtml(document.getElementById('k-date').value)}<br>📍 ${escapeHtml(document.getElementById('k-venue').value)}
+          </div>
+          ${mapHtml}
+          <div style="font-size:11.5px;margin-top:8px;opacity:0.92;font-weight:600">${escapeHtml(document.getElementById('k-host').value)}</div>
         </div>
       `;
+
       const ov = document.getElementById('k-overlay-3d');
-      if (currentTpl.mode === 'doors') ov.innerHTML = '<div class="door-wrap"><div class="door-left">શુભ</div><div class="door-right">લાભ</div></div>';
-      else if (currentTpl.mode === 'book') ov.innerHTML = '<div class="book-cover">📖<br>શાહી કંકોત્રી<br><span style="font-size:12px;font-weight:500;margin-top:6px">ખોલવા માટે ટચ કરો</span></div>';
-      else if (currentTpl.mode === 'scroll') ov.innerHTML = '<div class="scroll-curtain">📜 શાહી ફરમાન ખોલવા ટચ કરો</div>';
+      if (currentTpl.mode === 'doors') ov.innerHTML = '<div class="door-wrap"><div class="door-left">શુભ<span style="font-size:11px;margin-top:6px">ટચ કરો</span></div><div class="door-right">લાભ<span style="font-size:11px;margin-top:6px">ખોલવા</span></div></div>';
+      else if (currentTpl.mode === 'book') ov.innerHTML = '<div class="book-cover">📖<br>શાહી ડિજિટલ કંકોત્રી<br><span style="font-size:12px;font-weight:500;margin-top:8px">પાનું ફેરવવા ટચ કરો</span></div>';
+      else if (currentTpl.mode === 'scroll') ov.innerHTML = '<div class="scroll-curtain">📜<br>શાહી ફરમાન કંકોત્રી<br><span style="font-size:12px;font-weight:500;margin-top:8px">ખોલવા માટે ટચ કરો</span></div>';
       else ov.innerHTML = '';
     }
 
-    function toggle3D() { document.getElementById('stage-3d').classList.toggle('open'); }
+    function toggle3D() {
+      const st = document.getElementById('stage-3d');
+      const willOpen = !st.classList.contains('open');
+      st.classList.toggle('open');
+      if (willOpen && currentTpl.mode !== 'flat') playMangalChime();
+    }
+
+    // ========== 3. PASSPORT STUDIO ==========
+    function renderPassport() {
+      const count = parseInt(document.getElementById('pp-count').value, 10);
+      const bg = document.getElementById('pp-bg').value;
+      const zoom = document.getElementById('pp-zoom').value;
+      const bright = document.getElementById('pp-bright').value;
+      const cut = document.getElementById('pp-cut').checked;
+      document.getElementById('pp-z-lbl').textContent = zoom + '%';
+      document.getElementById('pp-b-lbl').textContent = bright + '%';
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        html += `<div class="pp-item ${cut ? 'cutline' : ''}" style="background:${bg}">${ppPhoto ? `<img src="${ppPhoto}" style="transform:scale(${zoom/100});filter:brightness(${bright}%)" />` : '<span>PHOTO</span>'}</div>`;
+      }
+      document.getElementById('out-passport').innerHTML = html;
+    }
+
+    // ========== 4. DOCUMENT STUDIO (8 PRESETS) ==========
+    const DOC_PRESETS = {
+      bank_mob: { title: 'બેંક અરજી (મોબાઇલ નંબર અપડેટ)', to: 'મેનેજર શ્રી, સ્ટેટ બેંક ઓફ ઇન્ડિયા, સુરત', sub: 'બચત ખાતામાં નવો મોબાઇલ નંબર અપડેટ કરવા બાબત.', body: 'સવિનય જણાવવાનું કે મારું બચત ખાતું આપની શાખામાં ચાલે છે. મારો જૂનો મોબાઇલ નંબર બંધ થઈ ગયો હોવાથી મારા ખાતામાં નવો મોબાઇલ નંબર લિંક કરી આપવા નમ્ર વિનંતી છે. આ સાથે આધાર કાર્ડ અને પાસબુકની નકલ જોડેલ છે.' },
+      bank_kyc: { title: 'બેંક KYC / ATM કાર્ડ અરજી', to: 'બ્રાન્ચ મેનેજર શ્રી, બેંક ઓફ બરોડા, સુરત', sub: 'ખાતાનું KYC અપડેટ કરવા તથા નવું ATM કાર્ડ મેળવવા બાબત.', body: 'સવિનય જણાવવાનું કે મારા બચત ખાતામાં KYC અપડેટ કરવા તથા નવું ડેબિટ/ATM કાર્ડ ઇશ્યૂ કરી આપવા વિનંતી છે. જરૂરી ઓળખપત્રોની નકલ આ સાથે સામેલ છે.' },
+      rent: { title: 'મકાન ભાડા કરાર (નમૂનો)', to: 'મકાન માલિક તથા ભાડુઆત વચ્ચેનો કરાર', sub: 'રહેણાંક મકાન ૧૧ માસ માટે ભાડે રાખવા અંગેનો કરાર.', body: 'આથી લખી આપનાર ભાડુઆત તથા મકાન માલિક બંને પક્ષકારો સંમતિથી નક્કી કરે છે કે સદર મકાન માસિક ભાડાથી ૧૧ માસની મુદત માટે રહેણાંકના ઉપયોગ માટે આપવામાં આવે છે. લાઇટબિલ અને મેઇન્ટેનન્સ ભાડુઆતે સમયસર ભરવાનું રહેશે.' },
+      resign: { title: 'રાજીનામું (Resignation Letter)', to: 'મેનેજર શ્રી / HR વિભાગ, કંપનીનું નામ', sub: 'નોકરીમાંથી સ્વૈચ્છિક રાજીનામું મંજૂર કરવા બાબત.', body: 'સવિનય જણાવવાનું કે અંગત કારણોસર હું મારા વર્તમાન હોદ્દા પરથી સ્વૈચ્છિક રાજીનામું આપું છું. કંપનીમાં કામ કરવાની તક અને સહકાર બદલ હું આપનો આભારી છું. કૃપા કરી મારું રાજીનામું મંજૂર કરવા વિનંતી.' },
+      school: { title: 'શાળા / કોલેજ અરજી', to: 'આચાર્ય શ્રી, શાળા / કોલેજનું નામ, સુરત', sub: 'લિવિંગ સર્ટિફિકેટ (LC) / બોનાફાઇડ સર્ટિફિકેટ મેળવવા બાબત.', body: 'સવિનય જણાવવાનું કે હું આપની શાળા/કોલેજનો વિદ્યાર્થી છું. આગળના અભ્યાસ અર્થે મારે લિવિંગ / બોનાફાઇડ સર્ટિફિકેટની જરૂરિયાત હોવાથી વહેલી તકે કાઢી આપવા નમ્ર વિનંતી છે.' },
+      govt: { title: 'સરકારી કચેરી અરજી', to: 'સંબંધિત અધિકારી શ્રી, મહાનગરપાલિકા / મામલતદાર કચેરી', sub: 'પાણી / વીજળી / સર્ટિફિકેટ અંગેની રજૂઆત બાબત.', body: 'જય ભારત સાથ જણાવવાનું કે અમારા વિસ્તારમાં/અમારી અરજી અન્વયે જરૂરી કાર્યવાહી કરી યોગ્ય નિકાલ લાવવા નમ્ર અરજ છે. જરૂરી પુરાવા આ સાથે જોડેલ છે.' },
+      affidavit: { title: 'સાદી બાંહેધરી / સ્વ-ઘોષણાપત્ર', to: 'જેમને લાગુ પડતું હોય તેઓને (To Whomsoever It May Concern)', sub: 'સાચી વિગતો અંગેનું સ્વ-ઘોષણાપત્ર.', body: 'હું નીચે સહી કરનાર આથી ખાતરીપૂર્વક જાહેર કરું છું કે મારા દ્વારા રજૂ કરવામાં આવેલી તમામ વિગતો અને દસ્તાવેજો મારી જાણ મુજબ સંપૂર્ણ સાચા અને ખરા છે.' },
+      en_app: { title: 'FORMAL APPLICATION', to: 'The Manager / Concerned Authority, Surat', sub: 'Request regarding account / service update.', body: 'Respected Sir/Madam,\nI humbly request you to kindly process my application for updating my details in your records at the earliest. Copies of required identity proof are attached herewith. Thanking you.' }
+    };
+
+    function applyDocPreset() {
+      const p = DOC_PRESETS[document.getElementById('d-type').value];
+      document.getElementById('d-to').value = p.to;
+      document.getElementById('d-sub').value = p.sub;
+      document.getElementById('d-body').value = p.body;
+      renderDoc();
+    }
 
     function renderDoc() {
-      const type = document.getElementById('d-type').value;
-      const titles = { bank: 'બેંક અરજી', rent: 'ભાડા કરાર (નમૂનો)', resign: 'રાજીનામું', govt: 'સરકારી અરજી' };
+      const p = DOC_PRESETS[document.getElementById('d-type').value];
       document.getElementById('out-doc').innerHTML = `
-        <div style="text-align:right;font-size:12px">તારીખ: ${escapeHtml(document.getElementById('d-date').value)}</div>
-        <h3 style="text-align:center;margin:8px 0 12px;text-decoration:underline">${titles[type]}</h3>
-        <p><b>પ્રતિ,</b><br>${escapeHtml(document.getElementById('d-to').value)}</p>
-        <p style="margin-top:12px">${escapeHtml(document.getElementById('d-body').value)}</p>
-        <p style="margin-top:24px;text-align:right"><b>લિ. આપનો વિશ્વાસુ,</b><br>${escapeHtml(document.getElementById('d-name').value)}</p>
+        <div style="text-align:right;font-size:12px">તારીખ / Date: ${escapeHtml(document.getElementById('d-date').value)}</div>
+        <h3 style="text-align:center;margin:8px 0 12px;text-decoration:underline">${p.title}</h3>
+        <p><b>પ્રતિ / To,</b><br>${escapeHtml(document.getElementById('d-to').value)}</p>
+        <p style="margin-top:10px"><b>વિષય / Subject:</b> ${escapeHtml(document.getElementById('d-sub').value)}</p>
+        <p style="margin-top:12px;white-space:pre-line">${escapeHtml(document.getElementById('d-body').value)}</p>
+        <p style="margin-top:26px;text-align:right"><b>લિ. આપનો વિશ્વાસુ / Sincerely,</b><br>${escapeHtml(document.getElementById('d-name').value)}</p>
       `;
     }
 
+    // ========== 5. AI RESUME STUDIO ==========
+    function setResStyle(st, btn) {
+      resStyle = st;
+      document.querySelectorAll('#r-style-chips .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderResume();
+    }
     function renderResume() {
+      const el = document.getElementById('out-resume');
+      el.className = 'a4-doc resume-' + resStyle;
       const skills = document.getElementById('r-skills').value.split(',').map(s => s.trim()).filter(Boolean);
-      document.getElementById('out-resume').innerHTML = `
+      el.innerHTML = `
         <h2>${escapeHtml(document.getElementById('r-name').value)}</h2>
-        <div style="font-weight:700;color:#374151">${escapeHtml(document.getElementById('r-role').value)}</div>
-        <div style="font-size:12px;color:#6b7280;margin-bottom:10px">${escapeHtml(document.getElementById('r-contact').value)}</div>
+        <div class="r-sub" style="font-weight:700;color:#374151">${escapeHtml(document.getElementById('r-role').value)}</div>
+        <div class="r-sub" style="font-size:11.5px;color:#6b7280;margin-bottom:10px">${escapeHtml(document.getElementById('r-contact').value)}</div>
         <h4>Professional Summary</h4>
         <p>${escapeHtml(document.getElementById('r-sum').value)}</p>
         <h4>Core Skills</h4>
         <p>${skills.map(escapeHtml).join(' • ')}</p>
-        <h4>Experience & Projects</h4>
-        <p>${escapeHtml(document.getElementById('r-exp').value)}</p>
+        <h4>Experience &amp; Key Projects</h4>
+        <p style="white-space:pre-line">${escapeHtml(document.getElementById('r-exp').value)}</p>
+        <h4>Education</h4>
+        <p>${escapeHtml(document.getElementById('r-edu').value)}</p>
       `;
     }
-
     function enhanceResume() {
-      document.getElementById('r-sum').value = 'Results-driven ' + document.getElementById('r-role').value + ' with proven expertise in building scalable, mobile-first web applications and digital automation solutions.';
+      const role = document.getElementById('r-role').value || 'Professional';
+      document.getElementById('r-sum').value = `Results-oriented ${role} with hands-on experience designing reliable, mobile-first solutions, streamlining digital workflows, and delivering high-impact projects on schedule.`;
       renderResume();
     }
 
-    // Unlock Logic (Single or Lifetime Pass)
+    // Language Switch
+    function setLang(l) {
+      lang = l;
+      document.getElementById('btn-gu').classList.toggle('active', l === 'gu');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('t-sub').textContent = l === 'gu' ? 'પ્રીમિયમ ડિજિટલ સ્ટુડિયો — ૫ સેવાઓ એક જ એપમાં' : 'Premium Digital Studio — 5 Tools in One App';
+      document.getElementById('tab-biodata').textContent = l === 'gu' ? '💍 લગ્ન બાયોડેટા સ્ટુડિયો' : '💍 Biodata Studio';
+      document.getElementById('tab-kankotri').textContent = l === 'gu' ? '✨ 3D કંકોત્રી સ્ટુડિયો' : '✨ 3D Kankotri Studio';
+      document.getElementById('tab-passport').textContent = l === 'gu' ? '🪪 પાસપોર્ટ ફોટો સ્ટુડિયો' : '🪪 Passport Studio';
+      document.getElementById('tab-doc').textContent = l === 'gu' ? '📄 અરજી & ડોક્યુમેન્ટ સ્ટુડિયો' : '📄 Document Studio';
+      document.getElementById('tab-resume').textContent = l === 'gu' ? '💼 AI Resume સ્ટુડિયો' : '💼 AI Resume Studio';
+      document.getElementById('b-title').value = l === 'gu' ? 'લગ્ન બાયોડેટા' : 'MARRIAGE BIODATA';
+      renderBio();
+    }
+
+    // Unlock & Downloads
     function unlockTool(tool, price) {
       unlocked[tool] = true;
       document.getElementById('wrap-' + tool).classList.add('unlocked');
-      alert('✅ Demo UPI પેમેન્ટ (₹' + price + ') સફળ! હવે તમે વોટરમાર્ક વગર HD ડાઉનલોડ કરી શકો છો.');
+      alert('✅ Demo UPI પેમેન્ટ (₹' + price + ') સફળ! હવે વોટરમાર્ક વગર HD ડાઉનલોડ કરી શકો છો.');
     }
-
     function unlockLifetime() {
       ['biodata', 'passport', 'kankotri', 'doc', 'resume'].forEach(t => {
         unlocked[t] = true;
@@ -1375,18 +1361,16 @@
       });
       const strip = document.getElementById('lifetimeStrip');
       strip.classList.add('active-pass');
-      document.getElementById('lifetime-msg').innerHTML = '✅ <b>લાઇફટાઇમ પાસ એક્ટિવ (₹149):</b> હવે બધા ૫ સ્ટુડિયો ટૂલ્સ વોટરમાર્ક વગર અનલોક થઈ ગયા છે!';
+      document.getElementById('lifetime-msg').innerHTML = '✅ <b>લાઇફટાઇમ પાસ એક્ટિવ (₹149):</b> બધા ૫ પ્રીમિયમ સ્ટુડિયો ટૂલ્સ વોટરમાર્ક વગર અનલોક!';
       document.getElementById('lifetime-btn').style.display = 'none';
-      alert('👑 ઓલ-ઇન-વન લાઇફટાઇમ પાસ (₹149 Demo) એક્ટિવ થઈ ગયો છે! હવે બધા ટૂલ્સ HD ડાઉનલોડ માટે ખુલી ગયા છે.');
+      alert('👑 ઓલ-ઇન-વન લાઇફટાઇમ પાસ (₹149 Demo) એક્ટિવ! હવે બધા ટૂલ્સ અનલોક થઈ ગયા છે.');
     }
 
     async function downloadPNG(elId, filename, tool) {
       if (!unlocked[tool]) { alert('પહેલા સિંગલ અનલોક અથવા ₹149 લાઇફટાઇમ પાસ (Demo) પર ક્લિક કરો.'); return; }
       const canvas = await html2canvas(document.getElementById(elId), { scale: 2.5, useCORS: true });
       const a = document.createElement('a');
-      a.download = filename;
-      a.href = canvas.toDataURL('image/png');
-      a.click();
+      a.download = filename; a.href = canvas.toDataURL('image/png'); a.click();
     }
 
     async function downloadPDF(elId, filename, tool) {
@@ -1394,36 +1378,49 @@
       const canvas = await html2canvas(document.getElementById(elId), { scale: 2.5, useCORS: true });
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF('p', 'mm', 'a4');
-      const pageW = pdf.internal.pageSize.getWidth();
-      const pageH = pdf.internal.pageSize.getHeight();
-      const margin = 10;
-      let w = pageW - margin * 2;
-      let h = (canvas.height * w) / canvas.width;
-      if (h > pageH - margin * 2) {
-        h = pageH - margin * 2;
-        w = (canvas.width * h) / canvas.height;
-      }
-      const x = (pageW - w) / 2;
-      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', x, margin, w, h);
+      const pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight(), m = 10;
+      let w = pageW - m * 2, h = (canvas.height * w) / canvas.width;
+      if (h > pageH - m * 2) { h = pageH - m * 2; w = (canvas.width * h) / canvas.height; }
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', (pageW - w) / 2, m, w, h);
       pdf.save(filename);
     }
 
     function downloadLiveHTML() {
       if (!unlocked.kankotri) { alert('પહેલા અનલોક કરો.'); return; }
-      const html = '<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ડિજિટલ કંકોત્રી</title></head><body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#111;font-family:sans-serif"><div style="max-width:420px;width:92%;padding:28px;border-radius:16px;text-align:center;border:4px double #d4af37;background:' + currentTpl.bg + ';color:' + currentTpl.color + '">' + document.getElementById('out-kankotri').innerHTML + '</div></body></html>';
+      const cardInner = document.getElementById('out-kankotri').innerHTML;
+      const mode = currentTpl.mode;
+      const overlayHtml = mode === 'doors'
+        ? '<div class="door-wrap"><div class="door-left">શુભ</div><div class="door-right">લાભ</div></div>'
+        : (mode === 'book' ? '<div class="book-cover">📖<br>શાહી કંકોત્રી<br><small>ખોલવા ટચ કરો</small></div>'
+        : (mode === 'scroll' ? '<div class="scroll-curtain">📜 શાહી ફરમાન ખોલવા ટચ કરો</div>' : ''));
+      const html = `<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>શાહી ડિજિટલ કંકોત્રી</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111;font-family:'Noto Sans Gujarati',sans-serif;padding:14px}
+.stage{width:100%;max-width:430px;perspective:1200px;position:relative;border-radius:16px;overflow:hidden;cursor:pointer}
+.card{padding:24px 16px;text-align:center;border-radius:16px;border:5px double ${currentTpl.accent};background:${currentTpl.bg};color:${currentTpl.color};position:relative;overflow:hidden}
+.corner-svg{position:absolute;width:42px;height:42px}.c-tl{top:6px;left:6px}.c-tr{top:6px;right:6px;transform:scaleX(-1)}.c-bl{bottom:6px;left:6px;transform:scaleY(-1)}.c-br{bottom:6px;right:6px;transform:scale(-1)}
+.toran-bar{width:100%;height:22px;margin-bottom:6px}.k-photo-wrap{width:96px;height:112px;margin:6px auto 10px;overflow:hidden;border:2.5px solid ${currentTpl.accent}}.k-photo-wrap.shape-circle{width:98px;height:98px;border-radius:50%}.k-photo-wrap.shape-arch{border-radius:50px 50px 8px 8px}.k-photo-wrap.shape-rounded{border-radius:12px}.k-photo-wrap img{width:100%;height:100%;object-fit:cover}
+.k-events-box{margin:10px 0;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,0.14);border:1px solid currentColor;text-align:left;font-size:12.5px}.k-event-row{display:flex;justify-content:space-between;padding:3px 0}
+.k-map-pill{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.2);border:1px solid currentColor;color:inherit;text-decoration:none;font-size:12px;font-weight:700}
+.door-wrap{position:absolute;inset:0;display:flex;z-index:10}.door-left,.door-right{width:50%;height:100%;background:linear-gradient(135deg,#581c1c,#2b0a0a);border:2px solid #d4af37;transition:transform 1.2s;display:flex;align-items:center;justify-content:center;color:#facc15;font-size:24px;font-weight:800}
+.stage.open .door-left{transform:translateX(-100%) rotateY(-38deg)}.stage.open .door-right{transform:translateX(100%) rotateY(38deg)}
+.book-cover{position:absolute;inset:0;background:linear-gradient(135deg,#3b0764,#581c87);border:4px double #facc15;z-index:10;transform-origin:left center;transition:transform 1.2s,opacity 1.1s;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fde047;font-size:20px;font-weight:800}
+.stage.open .book-cover{transform:rotateY(-125deg);opacity:0}
+.scroll-curtain{position:absolute;inset:0;background:linear-gradient(180deg,#78350f,#451a03);border-bottom:10px solid #d4af37;z-index:10;transition:transform 1.2s;display:flex;align-items:center;justify-content:center;color:#fde68a;font-size:18px;font-weight:800}
+.stage.open .scroll-curtain{transform:translateY(-100%)}
+</style></head><body><div class="stage" onclick="this.classList.toggle('open')">${overlayHtml}<div class="card">${cardInner}</div></div></body></html>`;
       const blob = new Blob([html], { type: 'text/html' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'live-kankotri.html';
-      a.click();
+      a.href = URL.createObjectURL(blob); a.download = 'shahi-live-3d-kankotri.html'; a.click();
     }
 
-    // Init
+    // Init all 5 studios
     initBioStudioUI();
     renderBio();
-    renderPassport();
+    renderKScheduleInputs();
     filterTpl('all');
     renderKankotri();
+    renderPassport();
     renderDoc();
     renderResume();
   </script>

@@ -1,7 +1,7 @@
 {
   "name": "Smart Seva Hub - ડિજિટલ સેવા એપ",
   "short_name": "Smart Seva",
-  "description": "લગ્ન બાયોડેટા, પાસપોર્ટ ફોટો, 3D લાઇવ કંકોત્રી, અરજી અને AI Resume મેકર",
+  "description": "પ્રીમિયમ લગ્ન બાયોડેટા સ્ટુડિયો, પાસપોર્ટ ફોટો, 3D કંકોત્રી, અરજી અને AI Resume મેકર",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Seva Hub — ડિજિટલ સેવા એપ</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #4f46e5;
+      --accent-dark: #3730a3;
+      --black: #000000;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
+      background: #f3f4f6;
+      color: var(--text);
+      min-height: 100vh;
+    }
+    /* Top Colorful Header Only */
+    .topbar {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(79,70,229,0.25);
+    }
+    .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand p { font-size: 11px; opacity: 0.9; }
+    .lang-switch {
+      display: flex;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lang-btn.active { background: #fff; color: var(--accent); }
+
+    /* Clean B&W Container */
+    .container { max-width: 960px; margin: 0 auto; padding: 12px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto;
+      background: #fff;
+      color: #111;
+      border: 1.5px solid #d1d5db;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .tab.active { background: #000; color: #fff; border-color: #000; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 820px) { .grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+    .card {
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card-title { font-size: 16px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .price-badge { background: #000; color: #fff; font-size: 12px; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #374151; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: #111;
+    }
+    .field textarea { min-height: 70px; resize: vertical; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Preview & Watermark */
+    .preview-wrap {
+      position: relative;
+      background: #f9fafb;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .watermark-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+    .watermark-text {
+      transform: rotate(-30deg);
+      font-size: 28px;
+      font-weight: 800;
+      color: rgba(0,0,0,0.16);
+      letter-spacing: 3px;
+      text-align: center;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .unlocked .watermark-overlay { display: none; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      flex: 1 1 auto;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #000;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+    .btn-black { background: #000; color: #fff; }
+    .btn-outline { background: #fff; color: #000; }
+    .btn-green { background: #16a34a; color: #fff; border-color: #16a34a; }
+
+    /* Biodata Sheet */
+    .biodata-doc {
+      background: #fff;
+      padding: 20px;
+      border: 6px double #b45309;
+      color: #111;
+      font-size: 13px;
+    }
+    .biodata-doc.classic { border: 4px solid #111; }
+    .biodata-doc.maroon { border: 6px double #881337; background: #fffbfb; }
+    .biodata-head { text-align: center; border-bottom: 1.5px solid #d1d5db; padding-bottom: 10px; margin-bottom: 12px; }
+    .biodata-photo { width: 84px; height: 104px; object-fit: cover; border: 2px solid #b45309; border-radius: 6px; float: right; margin-left: 12px; }
+    .kv { display: flex; margin-bottom: 5px; }
+    .kv b { width: 115px; flex-shrink: 0; }
+
+    /* Passport Sheet */
+    .pp-sheet {
+      background: #fff;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      border: 1px solid #d1d5db;
+    }
+    .pp-item {
+      aspect-ratio: 35 / 45;
+      border: 1px dashed #9ca3af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 10px;
+      color: #fff;
+    }
+    .pp-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Kankotri Gallery & 3D Stage */
+    .filter-row { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
+    .f-btn {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid #d1d5db;
+      background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit;
+    }
+    .f-btn.active { background: #000; color: #fff; border-color: #000; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; max-height: 220px; overflow-y: auto; }
+    .tpl-card {
+      border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 8px; cursor: pointer; font-size: 12px;
+    }
+    .tpl-card.active { border-color: #000; background: #f3f4f6; }
+    .tpl-swatch { height: 28px; border-radius: 6px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; }
+
+    /* 3D Kankotri Stage */
+    .stage-3d {
+      perspective: 1000px;
+      min-height: 360px;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .k-card {
+      padding: 22px 16px;
+      text-align: center;
+      border-radius: 12px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 4px double #d4af37;
+    }
+    .door-wrap { position: absolute; inset: 0; display: flex; z-index: 10; pointer-events: none; }
+    .door-left, .door-right {
+      width: 50%; height: 100%; background: linear-gradient(135deg, #581c1c, #2b0a0a);
+      border: 2px solid #d4af37; transition: transform 1.2s ease-in-out;
+      display: flex; align-items: center; justify-content: center; color: #facc15; font-size: 24px; font-weight: 800;
+    }
+    .stage-3d.open .door-left { transform: translateX(-100%) rotateY(-35deg); }
+    .stage-3d.open .door-right { transform: translateX(100%) rotateY(35deg); }
+
+    .scroll-curtain {
+      position: absolute; inset: 0; background: linear-gradient(180deg, #78350f, #451a03);
+      border-bottom: 8px solid #d4af37; z-index: 10; transition: transform 1.2s ease-in-out;
+      display: flex; align-items: center; justify-content: center; color: #fde68a; font-weight: 800;
+    }
+    .stage-3d.open .scroll-curtain { transform: translateY(-100%); }
+
+    /* Document & Resume */
+    .a4-doc { background: #fff; padding: 20px; border: 1px solid #d1d5db; font-size: 13px; line-height: 1.6; }
+    .resume-doc h2 { font-size: 20px; border-bottom: 2px solid #111; padding-bottom: 4px; margin-bottom: 6px; }
+    .resume-doc h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 2px; }
+
+    .install-banner {
+      display: none; background: #111; color: #fff; padding: 10px 14px; border-radius: 12px;
+      margin-bottom: 12px; align-items: center; justify-content: space-between; font-size: 13px;
+    }
+    .install-banner button { background: #fff; color: #000; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="t-brand">Smart Seva Hub</h1>
+      <p id="t-sub">એક જ એપમાં ૫ ડિજિટલ સેવાઓ</p>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="install-banner" id="installBanner">
+      <span id="t-install-msg">📱 આ એપને તમારા ફોનમાં ઇન્સ્ટોલ કરો</span>
+      <button id="installBtn">Install</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTool('biodata', this)" id="tab-biodata">💍 લગ્ન બાયોડેટા (₹29)</button>
+      <button class="tab" onclick="switchTool('passport', this)" id="tab-passport">🪪 પાસપોર્ટ ફોટો (₹19)</button>
+      <button class="tab" onclick="switchTool('kankotri', this)" id="tab-kankotri">✨ ડિજિટલ કંકોત્રી (₹29–₹299)</button>
+      <button class="tab" onclick="switchTool('doc', this)" id="tab-doc">📄 અરજી & ડોક્યુમેન્ટ (₹19)</button>
+      <button class="tab" onclick="switchTool('resume', this)" id="tab-resume">💼 AI Resume (₹49)</button>
+    </div>
+
+    <!-- TOOL 1: BIODATA -->
+    <section id="tool-biodata" class="grid">
+      <div class="card">
+        <div class="card-title"><span id="h-bio">લગ્ન બાયોડેટા વિગત</span><span class="price-badge">₹29</span></div>
+        <div class="row2">
+          <div class="field"><label>નામ / Name</label><input id="b-name" value="રાજેશભાઈ પટેલ" oninput="renderBio()" /></div>
+          <div class="field"><label>જન્મ તારીખ / DOB</label><input id="b-dob" value="15/08/1997" oninput="renderBio()" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>ઊંચાઈ / Height</label><input id="b-height" value="5' 9&quot;" oninput="renderBio()" /></div>
+          <div class="field"><label>અભ્યાસ / Education</label><input id="b-edu" value="B.E. Computer" oninput="renderBio()" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>નોકરી / વ્યવસાય</label><input id="b-job" value="સોફ્ટવેર એન્જિનિયર, સુરત" oninput="renderBio()" /></div>
+          <div class="field"><label>પિતાનું નામ</label><input id="b-father" value="મહેશભાઈ પટેલ" oninput="renderBio()" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>માતાનું નામ</label><input id="b-mother" value="ગીતાબેન પટેલ" oninput="renderBio()" /></div>
+          <div class="field"><label>મોબાઇલ નંબર</label><input id="b-phone" value="+91 98765 43210" oninput="renderBio()" /></div>
+        </div>
+        <div class="field"><label>સરનામું / Address</label><input id="b-addr" value="યોગી ચોક, સુરત, ગુજરાત" oninput="renderBio()" /></div>
+        <div class="row2">
+          <div class="field"><label>બોર્ડર સ્ટાઇલ</label>
+            <select id="b-style" onchange="renderBio()">
+              <option value="gold">રોયલ ગોલ્ડ</option>
+              <option value="classic">ક્લાસિક બ્લેક</option>
+              <option value="maroon">શાહી મરૂન</option>
+            </select>
+          </div>
+          <div class="field"><label>ફોટો અપલોડ</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'bio')" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>લાઇવ પ્રીવ્યુ</span></div>
+        <div class="preview-wrap" id="wrap-biodata">
+          <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
+          <div class="biodata-doc" id="out-biodata"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-black" onclick="unlockTool('biodata', 29)">✅ Demo UPI Pay (₹29 અનલોક)</button>
+          <button class="btn btn-outline" onclick="downloadPNG('out-biodata', 'biodata.png', 'biodata')">🖼️ HD PNG</button>
+          <button class="btn btn-outline" onclick="downloadPDF('out-biodata', 'biodata.pdf', 'biodata')">📄 HD PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 2: PASSPORT -->
+    <section id="tool-passport" class="grid hidden">
+      <div class="card">
+        <div class="card-title"><span>પાસપોર્ટ ફોટો શીટ</span><span class="price-badge">₹19</span></div>
+        <div class="field"><label>ફોટો અપલોડ કરો</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'pp')" /></div>
+        <div class="row2">
+          <div class="field"><label>શીટ સાઇઝ</label>
+            <select id="pp-count" onchange="renderPassport()">
+              <option value="8">4×6 ઇંચ (8 ફોટા)</option>
+              <option value="12">A4 હાફ (12 ફોટા)</option>
+              <option value="20">A4 ફુલ (20 ફોટા)</option>
+            </select>
+          </div>
+          <div class="field"><label>બેકગ્રાઉન્ડ કલર</label>
+            <select id="pp-bg" onchange="renderPassport()">
+              <option value="#ffffff">સફેદ (White)</option>
+              <option value="#1d4ed8">રોયલ બ્લુ</option>
+              <option value="#38bdf8">સ્કાય બ્લુ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>પ્રિન્ટ શીટ પ્રીવ્યુ</span></div>
+        <div class="preview-wrap" id="wrap-passport">
+          <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
+          <div class="pp-sheet" id="out-passport"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-black" onclick="unlockTool('passport', 19)">✅ Demo UPI Pay (₹19 અનલોક)</button>
+          <button class="btn btn-outline" onclick="downloadPNG('out-passport', 'passport-sheet.png', 'passport')">🖼️ HD PNG</button>
+          <button class="btn btn-outline" onclick="downloadPDF('out-passport', 'passport-sheet.pdf', 'passport')">📄 HD PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 3: KANKOTRI STUDIO -->
+    <section id="tool-kankotri" class="grid hidden">
+      <div class="card">
+        <div class="card-title"><span>ડિજિટલ કંકોત્રી સ્ટુડિયો (12 ટેમ્પ્લેટ્સ)</span><span class="price-badge" id="k-price-badge">₹299</span></div>
+        <div class="filter-row">
+          <button class="f-btn active" onclick="filterTpl('all', this)">બધા (12)</button>
+          <button class="f-btn" onclick="filterTpl('normal', this)">નોર્મલ (₹29–₹49)</button>
+          <button class="f-btn" onclick="filterTpl('premium', this)">પ્રીમિયમ (₹99–₹149)</button>
+          <button class="f-btn" onclick="filterTpl('live3d', this)">3D લાઇવ (₹199–₹299)</button>
+        </div>
+        <div class="tpl-grid" id="tpl-grid"></div>
+        <div class="row2">
+          <div class="field"><label>પ્રસંગનું શીર્ષક</label><input id="k-title" value="॥ શ્રી ગણેશાય નમઃ ॥" oninput="renderKankotri()" /></div>
+          <div class="field"><label>મુખ્ય નામ (વર-વધૂ / વ્યક્તિ)</label><input id="k-names" value="ચિ. આરવ સંગ ચિ. કાવ્યા" oninput="renderKankotri()" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>તારીખ & સમય</label><input id="k-date" value="તા. ૧૮/૦૨/૨૦૨૭, ગુરુવાર" oninput="renderKankotri()" /></div>
+          <div class="field"><label>સ્થળ</label><input id="k-venue" value="શુભમ પાર્ટી પ્લોટ, સુરત" oninput="renderKankotri()" /></div>
+        </div>
+        <div class="field"><label>શુભ સંદેશ / ટહુકો</label><textarea id="k-msg" oninput="renderKankotri()">અમારા આંગણે આવેલા શુભ પ્રસંગે સહપરિવાર પધારી નવદંપતીને આશીર્વાદ આપવા ભાવભર્યું આમંત્રણ.</textarea></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>લાઇવ પ્રીવ્યુ</span>
+          <div>
+            <button class="f-btn" onclick="toggle3D()">▶ લાઇવ ચલાવો / ખોલો</button>
+          </div>
+        </div>
+        <div class="preview-wrap" id="wrap-kankotri">
+          <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
+          <div class="stage-3d" id="stage-3d">
+            <div id="k-overlay-3d"></div>
+            <div class="k-card" id="out-kankotri"></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-black" id="k-pay-btn" onclick="unlockTool('kankotri', currentTpl.price)">✅ Demo UPI Pay (₹299 અનલોક)</button>
+          <button class="btn btn-outline" onclick="downloadPNG('out-kankotri', 'kankotri.png', 'kankotri')">🖼️ HD PNG</button>
+          <button class="btn btn-outline" onclick="downloadPDF('out-kankotri', 'kankotri.pdf', 'kankotri')">📄 HD PDF</button>
+          <button class="btn btn-green" onclick="downloadLiveHTML()">📲 લાઇવ 3D HTML</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 4: DOCUMENT MAKER -->
+    <section id="tool-doc" class="grid hidden">
+      <div class="card">
+        <div class="card-title"><span>અરજી & ડોક્યુમેન્ટ મેકર</span><span class="price-badge">₹19</span></div>
+        <div class="field"><label>ડોક્યુમેન્ટ પ્રકાર</label>
+          <select id="d-type" onchange="renderDoc()">
+            <option value="bank">બેંક ખાતા અરજી</option>
+            <option value="rent">ભાડા કરાર (Rent Agreement)</option>
+            <option value="resign">રાજીનામું (Resignation)</option>
+            <option value="govt">સરકારી અરજી</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field"><label>અરજદારનું નામ</label><input id="d-name" value="સુધીરભાઈ પટેલ" oninput="renderDoc()" /></div>
+          <div class="field"><label>તારીખ</label><input id="d-date" value="28/12/2026" oninput="renderDoc()" /></div>
+        </div>
+        <div class="field"><label>પ્રતિ (To)</label><input id="d-to" value="મેનેજર શ્રી, સ્ટેટ બેંક ઓફ ઇન્ડિયા, સુરત" oninput="renderDoc()" /></div>
+        <div class="field"><label>વિષય / વિગત</label><textarea id="d-body" oninput="renderDoc()">મારા બચત ખાતામાં મોબાઇલ નંબર અપડેટ કરવા બાબત. કૃપા કરી મારો નવો મોબાઇલ નંબર લિંક કરી આપવા વિનંતી છે.</textarea></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>અરજી પ્રીવ્યુ</span></div>
+        <div class="preview-wrap" id="wrap-doc">
+          <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
+          <div class="a4-doc" id="out-doc"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-black" onclick="unlockTool('doc', 19)">✅ Demo UPI Pay (₹19 અનલોક)</button>
+          <button class="btn btn-outline" onclick="downloadPDF('out-doc', 'application.pdf', 'doc')">📄 HD PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 5: AI RESUME -->
+    <section id="tool-resume" class="grid hidden">
+      <div class="card">
+        <div class="card-title"><span>AI Resume મેકર (ATS-Ready)</span><span class="price-badge">₹49</span></div>
+        <div class="row2">
+          <div class="field"><label>Full Name</label><input id="r-name" value="Sudhir Patel" oninput="renderResume()" /></div>
+          <div class="field"><label>Job Role</label><input id="r-role" value="Full Stack Developer" oninput="renderResume()" /></div>
+        </div>
+        <div class="field"><label>Contact (Phone | Email | City)</label><input id="r-contact" value="+91 98765 43210 | sudhir@email.com | Surat, Gujarat" oninput="renderResume()" /></div>
+        <div class="field"><label>Summary</label><textarea id="r-sum" oninput="renderResume()">Detail-oriented developer with strong skills in Python, JavaScript, and mobile-first web apps.</textarea></div>
+        <div class="field"><label>Skills (comma separated)</label><input id="r-skills" value="Python, JavaScript, HTML/CSS, React, GitHub, Firebase" oninput="renderResume()" /></div>
+        <div class="field"><label>Experience / Projects</label><textarea id="r-exp" oninput="renderResume()">Built Smart Seva Hub PWA with 5 digital document tools and UPI integration.</textarea></div>
+        <button class="btn btn-outline" style="width:100%" onclick="enhanceResume()">✨ AI થી પ્રોફેશનલ સુધારો (AI Enhance)</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>ATS Resume પ્રીવ્યુ</span></div>
+        <div class="preview-wrap" id="wrap-resume">
+          <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
+          <div class="a4-doc resume-doc" id="out-resume"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-black" onclick="unlockTool('resume', 49)">✅ Demo UPI Pay (₹49 અનલોક)</button>
+          <button class="btn btn-outline" onclick="downloadPDF('out-resume', 'resume.pdf', 'resume')">📄 HD PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // PWA Service Worker & Install Prompt
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').style.display = 'flex';
+    });
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBanner').style.display = 'none';
+    });
+
+    // State
+    let lang = 'gu';
+    let unlocked = { biodata: false, passport: false, kankotri: false, doc: false, resume: false };
+    let bioPhoto = '';
+    let ppPhoto = '';
+
+    const TEMPLATES = [
+      { id: 1, cat: 'normal', name: 'સાદી શુભ કંકોત્રી', price: 29, bg: '#fff8f1', color: '#7c2d12', mode: 'flat' },
+      { id: 2, cat: 'normal', name: 'શુભ વાસ્તુ / ગૃહ પ્રવેશ', price: 29, bg: '#fefce8', color: '#854d0e', mode: 'flat' },
+      { id: 3, cat: 'normal', name: 'જન્મદિવસ આમંત્રણ', price: 39, bg: '#eff6ff', color: '#1e3a8a', mode: 'flat' },
+      { id: 4, cat: 'normal', name: 'દુકાન / ઓફિસ ઉદ્ઘાટન', price: 39, bg: '#f0fdf4', color: '#14532d', mode: 'flat' },
+      { id: 5, cat: 'normal', name: 'શુભ સગાઈ કાર્ડ', price: 49, bg: '#fdf2f8', color: '#831843', mode: 'flat' },
+      { id: 6, cat: 'premium', name: 'શાહી મરૂન & ગોલ્ડ', price: 99, bg: 'linear-gradient(135deg,#4c0519,#881337)', color: '#fef08a', mode: 'flat' },
+      { id: 7, cat: 'premium', name: 'એમેરાલ્ડ રોયલ', price: 119, bg: 'linear-gradient(135deg,#064e3b,#047857)', color: '#fde68a', mode: 'flat' },
+      { id: 8, cat: 'premium', name: 'આઇવરી રોઝ ગોલ્ડ', price: 129, bg: 'linear-gradient(135deg,#fff1f2,#ffe4e6)', color: '#881337', mode: 'flat' },
+      { id: 9, cat: 'premium', name: 'રોયલ નેવી મહેફિલ', price: 149, bg: 'linear-gradient(135deg,#0f172a,#1e3a8a)', color: '#fde047', mode: 'flat' },
+      { id: 10, cat: 'live3d', name: '📜 3D શાહી ફરમાન', price: 199, bg: 'linear-gradient(135deg,#451a03,#78350f)', color: '#fef08a', mode: 'scroll' },
+      { id: 11, cat: 'live3d', name: '📖 3D શાહી બુક', price: 249, bg: 'linear-gradient(135deg,#3b0764,#6b21a8)', color: '#fef08a', mode: 'doors' },
+      { id: 12, cat: 'live3d', name: '🚪 3D શાહી દરવાજા', price: 299, bg: 'linear-gradient(135deg,#4c0519,#7f1d1d)', color: '#fde047', mode: 'doors' }
+    ];
+    let currentTpl = TEMPLATES[11];
+
+    function setLang(l) {
+      lang = l;
+      document.getElementById('btn-gu').classList.toggle('active', l === 'gu');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('t-sub').textContent = l === 'gu' ? 'એક જ એપમાં ૫ ડિજિટલ સેવાઓ' : '5 Digital Utility Tools in One App';
+      document.getElementById('tab-biodata').textContent = l === 'gu' ? '💍 લગ્ન બાયોડેટા (₹29)' : '💍 Marriage Biodata (₹29)';
+      document.getElementById('tab-passport').textContent = l === 'gu' ? '🪪 પાસપોર્ટ ફોટો (₹19)' : '🪪 Passport Sheet (₹19)';
+      document.getElementById('tab-kankotri').textContent = l === 'gu' ? '✨ ડિજિટલ કંકોત્રી (₹29–₹299)' : '✨ Digital Kankotri (₹29–₹299)';
+      document.getElementById('tab-doc').textContent = l === 'gu' ? '📄 અરજી & ડોક્યુમેન્ટ (₹19)' : '📄 Application Maker (₹19)';
+      document.getElementById('tab-resume').textContent = l === 'gu' ? '💼 AI Resume (₹49)' : '💼 AI Resume (₹49)';
+    }
+
+    function switchTool(name, btn) {
+      document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tool-' + name).classList.remove('hidden');
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function loadPhoto(e, target) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (target === 'bio') { bioPhoto = reader.result; renderBio(); }
+        if (target === 'pp') { ppPhoto = reader.result; renderPassport(); }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderBio() {
+      const st = document.getElementById('b-style').value;
+      const el = document.getElementById('out-biodata');
+      el.className = 'biodata-doc ' + st;
+      el.innerHTML = `
+        <div class="biodata-head"><b>॥ શ્રી ગણેશાય નમઃ ॥</b><br><span style="font-size:17px;font-weight:800">લગ્ન બાયોડેટા (BIODATA)</span></div>
+        ${bioPhoto ? `<img src="${bioPhoto}" class="biodata-photo" />` : ''}
+        <div class="kv"><b>નામ:</b><span>${document.getElementById('b-name').value}</span></div>
+        <div class="kv"><b>જન્મ તારીખ:</b><span>${document.getElementById('b-dob').value}</span></div>
+        <div class="kv"><b>ઊંચાઈ:</b><span>${document.getElementById('b-height').value}</span></div>
+        <div class="kv"><b>અભ્યાસ:</b><span>${document.getElementById('b-edu').value}</span></div>
+        <div class="kv"><b>વ્યવસાય:</b><span>${document.getElementById('b-job').value}</span></div>
+        <div class="kv"><b>પિતાનું નામ:</b><span>${document.getElementById('b-father').value}</span></div>
+        <div class="kv"><b>માતાનું નામ:</b><span>${document.getElementById('b-mother').value}</span></div>
+        <div class="kv"><b>મોબાઇલ:</b><span>${document.getElementById('b-phone').value}</span></div>
+        <div class="kv"><b>સરનામું:</b><span>${document.getElementById('b-addr').value}</span></div>
+      `;
+    }
+
+    function renderPassport() {
+      const count = parseInt(document.getElementById('pp-count').value, 10);
+      const bg = document.getElementById('pp-bg').value;
+      const el = document.getElementById('out-passport');
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        html += `<div class="pp-item" style="background:${bg}">${ppPhoto ? `<img src="${ppPhoto}" />` : '<span style="color:#6b7280">PHOTO</span>'}</div>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function filterTpl(cat, btn) {
+      document.querySelectorAll('.filter-row .f-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const grid = document.getElementById('tpl-grid');
+      const list = cat === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.cat === cat);
+      grid.innerHTML = list.map(t => `
+        <div class="tpl-card ${t.id === currentTpl.id ? 'active' : ''}" onclick="selectTpl(${t.id})">
+          <div class="tpl-swatch" style="background:${t.bg};color:${t.color}">₹${t.price}</div>
+          <b>${t.name}</b>
+        </div>
+      `).join('');
+    }
+
+    function selectTpl(id) {
+      currentTpl = TEMPLATES.find(t => t.id === id);
+      document.getElementById('k-price-badge').textContent = '₹' + currentTpl.price;
+      document.getElementById('k-pay-btn').textContent = `✅ Demo UPI Pay (₹${currentTpl.price} અનલોક)`;
+      document.getElementById('stage-3d').classList.remove('open');
+      filterTpl('all');
+      renderKankotri();
+    }
+
+    function renderKankotri() {
+      const card = document.getElementById('out-kankotri');
+      card.style.background = currentTpl.bg;
+      card.style.color = currentTpl.color;
+      card.innerHTML = `
+        <div style="font-size:13px;opacity:0.9;margin-bottom:8px">${document.getElementById('k-title').value}</div>
+        <div style="font-size:24px;font-weight:800;margin-bottom:10px">${document.getElementById('k-names').value}</div>
+        <div style="font-size:13px;line-height:1.6;margin-bottom:14px">${document.getElementById('k-msg').value}</div>
+        <div style="font-size:13px;font-weight:700;border-top:1px solid currentColor;padding-top:10px">
+          📅 ${document.getElementById('k-date').value}<br>📍 ${document.getElementById('k-venue').value}
+        </div>
+      `;
+      const ov = document.getElementById('k-overlay-3d');
+      if (currentTpl.mode === 'doors') {
+        ov.innerHTML = '<div class="door-wrap"><div class="door-left">શુભ</div><div class="door-right">લાભ</div></div>';
+      } else if (currentTpl.mode === 'scroll') {
+        ov.innerHTML = '<div class="scroll-curtain">📜 શાહી ફરમાન ખોલવા ક્લિક કરો</div>';
+      } else {
+        ov.innerHTML = '';
+      }
+    }
+
+    function toggle3D() {
+      document.getElementById('stage-3d').classList.toggle('open');
+    }
+
+    function renderDoc() {
+      const type = document.getElementById('d-type').value;
+      const titles = { bank: 'બેંક અરજી', rent: 'ભાડા કરાર (નમૂનો)', resign: 'રાજીનામું', govt: 'સરકારી અરજી' };
+      document.getElementById('out-doc').innerHTML = `
+        <div style="text-align:right;font-size:12px">તારીખ: ${document.getElementById('d-date').value}</div>
+        <h3 style="text-align:center;margin:8px 0 12px;text-decoration:underline">${titles[type]}</h3>
+        <p><b>પ્રતિ,</b><br>${document.getElementById('d-to').value}</p>
+        <p style="margin-top:12px">${document.getElementById('d-body').value}</p>
+        <p style="margin-top:24px;text-align:right"><b>લિ. આપનો વિશ્વાસુ,</b><br>${document.getElementById('d-name').value}</p>
+      `;
+    }
+
+    function renderResume() {
+      const skills = document.getElementById('r-skills').value.split(',').map(s => s.trim()).filter(Boolean);
+      document.getElementById('out-resume').innerHTML = `
+        <h2>${document.getElementById('r-name').value}</h2>
+        <div style="font-weight:700;color:#374151">${document.getElementById('r-role').value}</div>
+        <div style="font-size:12px;color:#6b7280;margin-bottom:10px">${document.getElementById('r-contact').value}</div>
+        <h4>Professional Summary</h4>
+        <p>${document.getElementById('r-sum').value}</p>
+        <h4>Core Skills</h4>
+        <p>${skills.join(' • ')}</p>
+        <h4>Experience & Projects</h4>
+        <p>${document.getElementById('r-exp').value}</p>
+      `;
+    }
+
+    function enhanceResume() {
+      document.getElementById('r-sum').value = 'Results-driven ' + document.getElementById('r-role').value + ' with proven expertise in building scalable, mobile-first web applications and digital automation solutions.';
+      renderResume();
+    }
+
+    function unlockTool(tool, price) {
+      unlocked[tool] = true;
+      document.getElementById('wrap-' + tool).classList.add('unlocked');
+      alert('✅ Demo UPI પેમેન્ટ (₹' + price + ') સફળ! હવે તમે વોટરમાર્ક વગર HD ડાઉનલોડ કરી શકો છો.');
+    }
+
+    async function downloadPNG(elId, filename, tool) {
+      if (!unlocked[tool]) { alert('પહેલા Demo UPI Pay પર ક્લિક કરીને અનલોક કરો.'); return; }
+      const canvas = await html2canvas(document.getElementById(elId), { scale: 2 });
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+
+    async function downloadPDF(elId, filename, tool) {
+      if (!unlocked[tool]) { alert('પહેલા Demo UPI Pay પર ક્લિક કરીને અનલોક કરો.'); return; }
+      const canvas = await html2canvas(document.getElementById(elId), { scale: 2 });
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const w = pdf.internal.pageSize.getWidth() - 20;
+      const h = (canvas.height * w) / canvas.width;
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 10, 10, w, h);
+      pdf.save(filename);
+    }
+
+    function downloadLiveHTML() {
+      if (!unlocked.kankotri) { alert('પહેલા Demo UPI Pay પર ક્લિક કરીને અનલોક કરો.'); return; }
+      const html = '<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ડિજિટલ કંકોત્રી</title></head><body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#111;font-family:sans-serif"><div style="max-width:420px;width:92%;padding:28px;border-radius:16px;text-align:center;border:4px double #d4af37;background:' + currentTpl.bg + ';color:' + currentTpl.color + '">' + document.getElementById('out-kankotri').innerHTML + '</div></body></html>';
+      const blob = new Blob([html], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'live-kankotri.html';
+      a.click();
+    }
+
+    // Init
+    renderBio();
+    renderPassport();
+    filterTpl('all');
+    renderKankotri();
+    renderDoc();
+    renderResume();
+  </script>
+</body>
+</html>

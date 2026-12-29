@@ -809,7 +809,7 @@
           <div id="face-status-msg" class="face-status"></div>
           <div class="sec-head"><span>ફોટો & ફ્રેમ સ્ટુડિયો</span></div>
           <div class="row2">
-            <div class="field"><label>ફોટો અપલોડ</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'bio')" /></div>
+            <div class="field"><label>ફોટો અપલોડ</label><input type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif,.svg,image/*" onchange="loadPhoto(event, 'bio')" /></div>
             <div class="field"><label>ફોટો હટાવો</label><button class="btn btn-outline" style="width:100%;padding:8px" onclick="bioPhoto='';renderBio()">🗑️ દૂર કરો</button></div>
           </div>
           <div class="field">
@@ -905,7 +905,7 @@
         <div id="kan-pane-style" class="hidden">
           <div class="sec-head"><span>વર-વધૂ / પ્રસંગનો ફોટો</span></div>
           <div class="row2">
-            <div class="field"><label>ફોટો અપલોડ</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'kan')" /></div>
+            <div class="field"><label>ફોટો અપલોડ</label><input type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif,.svg,image/*" onchange="loadPhoto(event, 'kan')" /></div>
             <div class="field"><label>ફોટો હટાવો</label><button class="btn btn-outline" style="width:100%;padding:8px" onclick="kanPhoto='';renderKankotri()">🗑️ દૂર કરો</button></div>
           </div>
           <div class="field">
@@ -950,7 +950,7 @@
     <section id="tool-passport" class="grid hidden">
       <div class="card">
         <div class="card-title"><span>🪪 પાસપોર્ટ ફોટો સ્ટુડિયો</span><span class="price-badge">₹19 / ₹149 Pass</span></div>
-        <div class="field"><label>ફોટો અપલોડ કરો</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'pp')" /></div>
+        <div class="field"><label>ફોટો અપલોડ કરો</label><input type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif,.svg,image/*" onchange="loadPhoto(event, 'pp')" /></div>
         <div class="row2">
           <div class="field"><label>પ્રિન્ટ શીટ સાઇઝ</label>
             <select id="pp-count" onchange="renderPassport()">
@@ -2020,6 +2020,110 @@
       });
     }
     updateBioLockBanner();
+
+
+    // ========== v9 UNIVERSAL PHOTO UPLOAD (ALL FORMATS + SAFE FALLBACK) ==========
+    function normalizeImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const rawUrl = ev.target.result;
+          // Try drawing to canvas so WEBP/BMP/PNG/JPG all become fast, clean JPEG/PNG data URLs
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const MAX_DIM = 1200;
+              let w = img.width, h = img.height;
+              if (w > MAX_DIM || h > MAX_DIM) {
+                if (w >= h) { h = Math.round(h * (MAX_DIM / w)); w = MAX_DIM; }
+                else { w = Math.round(w * (MAX_DIM / h)); h = MAX_DIM; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w; canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', 0.92));
+            } catch (e) {
+              resolve(rawUrl);
+            }
+          };
+          img.onerror = () => resolve(rawUrl);
+          img.src = rawUrl;
+        };
+        reader.onerror = () => reject(new Error('File read failed'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Override loadPhoto universally for bio, pp, kan
+    loadPhoto = async function(e, target) {
+      const file = e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+
+      // For Passport & Kankotri: always upload immediately in any format
+      if (target !== 'bio') {
+        try {
+          const dataUrl = await normalizeImageToDataUrl(file);
+          if (target === 'pp') { ppPhoto = dataUrl; renderPassport(); }
+          if (target === 'kan') { kanPhoto = dataUrl; renderKankotri(); }
+        } catch (err) {
+          alert('ફોટો વાંચવામાં મુશ્કેલી આવી. કૃપા કરી બીજો ફોટો પસંદ કરો.');
+        }
+        return;
+      }
+
+      // For Biodata before lock OR with Lifetime Pass: allow immediate upload
+      if (!bioLock || isLifetimeActive) {
+        try {
+          const dataUrl = await normalizeImageToDataUrl(file);
+          bioPhoto = dataUrl;
+          setFaceStatus('ok', '✅ ફોટો સફળતાપૂર્વક અપલોડ થઈ ગયો છે (' + (file.name || 'image') + ').');
+          renderBio();
+        } catch (err) {
+          setFaceStatus('err', '⚠️ ફોટો અપલોડ કરવામાં મુશ્કેલી આવી. બીજો ફોટો પ્રયાસ કરો.');
+        }
+        return;
+      }
+
+      // Biodata with active single-package lock
+      if (isBioExpired()) {
+        e.target.value = '';
+        triggerSirenWarning('⏰ સમય મર્યાદા પૂરી!', 'આ બાયોડેટાની ૩ દિવસની ફ્રી એડિટ વેલિડિટી પૂરી થઈ ગઈ છે.');
+        return;
+      }
+      const used = bioLock.photoChanges || 0;
+      if (used >= MAX_PHOTO_CHANGES) {
+        e.target.value = '';
+        triggerSirenWarning('🚨 ફોટો બદલવાની લિમિટ પૂરી!', 'તમે ૩ માંથી ૩ વાર ફોટો બદલી લીધો છે. વધુ ફેરફાર માટે નવું પેકેજ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
+        return;
+      }
+
+      try {
+        setFaceStatus('loading', '⏳ ફોટો પ્રોસેસ થઈ રહ્યો છે...');
+        const newDataUrl = await normalizeImageToDataUrl(file);
+        if (bioLock.faceDescriptor && bioLock.faceDescriptor.length === 128) {
+          const newDesc = await getFaceDescriptorFromDataUrl(newDataUrl);
+          if (newDesc) {
+            const dist = euclideanDist(bioLock.faceDescriptor, newDesc);
+            if (dist > 0.58) {
+              e.target.value = '';
+              setFaceStatus('err', '🚨 ચહેરો મેચ ન થયો! બીજી વ્યક્તિનો ફોટો અપલોડ નહીં થાય.');
+              triggerSirenWarning('🚨 ચેતવણી: બીજો ચહેરો પકડાયો!', 'નવો ફોટો મૂળ વ્યક્તિના ચહેરા સાથે મેચ થતો નથી. બીજી વ્યક્તિ માટે નવું પેકેજ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
+              return;
+            }
+          }
+        }
+        bioLock.photoChanges = used + 1;
+        bioLock.photoHash = simpleHash(newDataUrl.slice(0, 2000) + newDataUrl.length);
+        try { localStorage.setItem(BIO_LOCK_KEY, JSON.stringify(bioLock)); } catch (err) {}
+        bioPhoto = newDataUrl;
+        setFaceStatus('ok', '✅ ફોટો અપડેટ થઈ ગયો છે (' + (MAX_PHOTO_CHANGES - bioLock.photoChanges) + ' ચાન્સ બાકી).');
+        updateBioLockBanner();
+        renderBio();
+      } catch (err) {
+        setFaceStatus('err', '⚠️ ફોટો અપલોડ કરવામાં મુશ્કેલી આવી.');
+      }
+    };
 
   </script>
 </body>

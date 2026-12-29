@@ -537,7 +537,133 @@
     .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; margin-bottom: 10px; }
     .footer-links a { color: #111827; text-decoration: none; font-weight: 700; font-size: 12px; }
     .footer-meta { font-size: 11px; color: #6b7280; line-height: 1.5; }
+  
+    /* Watchdog / Lock Status Bar & Siren Alert */
+    .lock-status-bar {
+      display: none;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .lock-status-bar.expired {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    .siren-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(185, 28, 28, 0.9);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: sirenFlash 0.6s infinite alternate;
+    }
+    .siren-overlay.active { display: flex; }
+    @keyframes sirenFlash {
+      from { background: rgba(153, 27, 27, 0.92); }
+      to { background: rgba(239, 68, 68, 0.96); }
+    }
+    .siren-box {
+      background: #fff;
+      color: #111827;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      border: 4px solid #dc2626;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .siren-icon { font-size: 46px; margin-bottom: 8px; }
+    .siren-title { font-size: 18px; font-weight: 800; color: #b91c1c; margin-bottom: 8px; }
+    .siren-msg { font-size: 13.5px; color: #374151; line-height: 1.5; margin-bottom: 16px; }
+    .siren-actions { display: flex; flex-direction: column; gap: 8px; }
+
+  
+    /* v7 Strict Lock Warning Notice & Touch Popup */
+    .strict-lock-notice {
+      background: #fef2f2;
+      border: 1.5px solid #dc2626;
+      color: #991b1b;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .locked-tag {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 9998;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .popup-overlay.active { display: flex; }
+    .popup-box {
+      background: #fff;
+      color: #111827;
+      max-width: 390px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      border: 3px solid #f59e0b;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .popup-icon { font-size: 40px; margin-bottom: 8px; }
+    .popup-title { font-size: 17px; font-weight: 800; color: #b45309; margin-bottom: 8px; }
+    .popup-msg { font-size: 13px; color: #374151; line-height: 1.55; margin-bottom: 14px; }
+    .add-phone-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1.5px solid #16a34a;
+      background: #f0fdf4;
+      color: #15803d;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+  
+    /* v8 Face Match Status */
+    .face-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: none;
+    }
+    .face-status.ok { display: block; background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+    .face-status.loading { display: block; background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
+    .face-status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+
   </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -614,6 +740,10 @@
           <div style="font-size:11.5px;color:#374151;background:#f9fafb;padding:7px 10px;border-radius:8px;margin-bottom:8px;border:1px solid #e5e7eb">
             🎙️ માઇક બટન દબાવી ગુજરાતીમાં બોલીને પણ વિગત ભરી શકો છો.
           </div>
+          <div class="strict-lock-notice">
+            ⚠️ <b>ખાસ ચેતવણી:</b> નામ, ફોટો અને પહેલો મોબાઈલ નંબર <b>એક જ વાર ચડશે</b>, પછી તેમાં ફેરફાર નહીં થાય. ફેરફાર કરવો હોય તો <b>બીજું પેકેજ</b> લેવું પડશે.<br>
+            ➕ બીજો મોબાઈલ નંબર ઉમેરવો હોય તો <b>+ બીજો નંબર ઉમેરો</b> પર ક્લિક કરીને એડ કરી શકશો (પહેલો નંબર લૉક જ રહેશે).
+          </div>
           <div class="sec-head"><span>૧. વ્યક્તિગત વિગત</span></div>
           <div class="row2">
             <div class="field"><label>પૂરું નામ</label><div class="input-wrap"><input type="text" id="b-name" value="રાજેશભાઈ મહેશભાઈ પટેલ" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-name', this, renderBio)">🎙️</button></div></div>
@@ -656,7 +786,14 @@
             <div class="field"><label>મોસાળ ગામ</label><input type="text" id="b-mosal-city" value="અમરેલી (હાલ સુરત)" oninput="renderBio()" /></div>
           </div>
           <div class="row2">
-            <div class="field"><label>સંપર્ક નંબર</label><input type="text" id="b-phone" value="+91 98765 43210" oninput="renderBio()" /></div>
+            <div class="field">
+              <label><span>સંપર્ક નંબર (પહેલો - લૉક થશે) <span id="lbl-phone-lock"></span></span><button type="button" class="add-phone-btn" onclick="toggleSecondPhone()">+ બીજો નંબર</button></label>
+              <input type="text" id="b-phone" value="+91 98765 43210" oninput="renderBio()" />
+            </div>
+            <div class="field hidden" id="b-phone2-wrap">
+              <label><span>બીજો મોબાઈલ નંબર (વૈકલ્પિક - ઉમેરી શકાય)</span><button type="button" style="border:none;background:none;color:#dc2626;font-weight:700;cursor:pointer;font-size:11px" onclick="clearSecondPhone()">✕ હટાવો</button></label>
+              <input type="text" id="b-phone2" placeholder="બીજો નંબર લખો (દા.ત. +91 98250 00000)" oninput="renderBio()" />
+            </div>
             <div class="field"><label>હાલનું સરનામું</label><div class="input-wrap"><input type="text" id="b-addr" value="યોગી ચોક, સુરત, ગુજરાત" oninput="renderBio()" /><button class="mic-btn" onclick="dictate('b-addr', this, renderBio)">🎙️</button></div></div>
           </div>
 
@@ -665,6 +802,11 @@
         </div>
 
         <div id="bio-pane-photo" class="hidden">
+          <div class="strict-lock-notice">
+            ⚠️ <b>ફેસ-મેચ સિક્યુરિટી (Face Lock):</b> તમે ૩ દિવસમાં એ જ વ્યક્તિના <b>વધુમાં વધુ ૩ અલગ-અલગ ફોટા</b> બદલી શકશો.<br>
+            🚨 જો <b>બીજી કોઈ વ્યક્તિનો ચહેરો</b> અપલોડ કરશો તો લાલ ચેતવણી અને સાયરન વાગશે!
+          </div>
+          <div id="face-status-msg" class="face-status"></div>
           <div class="sec-head"><span>ફોટો & ફ્રેમ સ્ટુડિયો</span></div>
           <div class="row2">
             <div class="field"><label>ફોટો અપલોડ</label><input type="file" accept="image/*" onchange="loadPhoto(event, 'bio')" /></div>
@@ -692,6 +834,7 @@
 
       <div class="card">
         <div class="card-title"><span>✨ લાઇવ સ્ટુડિયો પ્રીવ્યુ</span><span style="font-size:11px;color:#6b7280">A4 Print-Ready</span></div>
+        <div id="bio-lock-status" class="lock-status-bar"></div>
         <div class="preview-wrap" id="wrap-biodata">
           <div class="watermark-overlay"><div class="watermark-text">SMART SEVA HUB • PREVIEW</div><div class="watermark-text">SMART SEVA HUB • PREVIEW</div></div>
           <div class="bio-studio-doc" id="out-biodata"></div>
@@ -1109,7 +1252,7 @@
           ${kvRow(L.father, g('b-father'))}${kvRow(L.fjob, g('b-fjob'))}${kvRow(L.mother, g('b-mother'))}${kvRow(L.sib, g('b-sib'))}${kvRow(L.native, g('b-native'))}
           <div class="bio-sec-title" style="background:${t.secBg};color:${accent}">${L.s3}</div>
           ${showMosal ? kvRow(L.mama, g('b-mama')) + kvRow(L.mcity, g('b-mosal-city')) : ''}
-          ${kvRow(L.phone, g('b-phone'))}${kvRow(L.addr, g('b-addr'))}
+          ${kvRow(L.phone, g('b-phone') + (g('b-phone2').trim() ? ' / ' + g('b-phone2').trim() : ''))}${kvRow(L.addr, g('b-addr'))}
         </div>`;
     }
 
@@ -1408,7 +1551,33 @@
 .stage.open .book-cover{transform:rotateY(-125deg);opacity:0}
 .scroll-curtain{position:absolute;inset:0;background:linear-gradient(180deg,#78350f,#451a03);border-bottom:10px solid #d4af37;z-index:10;transition:transform 1.2s;display:flex;align-items:center;justify-content:center;color:#fde68a;font-size:18px;font-weight:800}
 .stage.open .scroll-curtain{transform:translateY(-100%)}
-</style></head><body><div class="stage" onclick="this.classList.toggle('open')">${overlayHtml}<div class="card">${cardInner}</div></div></body></html>`;
+</style></head><body><div class="stage" onclick="this.classList.toggle('open')">${overlayHtml}<div class="card">${cardInner}</div></div>
+  <!-- Siren Warning Modal -->
+  <div id="siren-modal" class="siren-overlay">
+    <div class="siren-box">
+      <div class="siren-icon">🚨</div>
+      <div class="siren-title" id="siren-title">ચેતવણી! નિયમ ભંગ (LOCKED)</div>
+      <div class="siren-msg" id="siren-msg">આ બાયોડેટામાં નામ, મોબાઈલ નંબર અને ફોટો લૉક છે. તે બદલવા માટે નવું પેમેન્ટ અથવા ₹149 લાઇફટાઇમ પાસ જરૂરી છે.</div>
+      <div class="siren-actions">
+        <button class="btn btn-black" onclick="stopSiren()">🔇 સાયરન બંધ કરો &amp; પાછા જાઓ</button>
+        <button class="btn btn-indigo" onclick="stopSiren();unlockLifetime()">👑 ₹149 લાઇફટાઇમ પાસ લો (Demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Touch Warning Popup Modal -->
+  <div id="touch-warn-modal" class="popup-overlay">
+    <div class="popup-box">
+      <div class="popup-icon">⚠️</div>
+      <div class="popup-title">મહત્વની ચેતવણી!</div>
+      <div class="popup-msg" id="touch-warn-msg">
+        <b>નામ, ફોટો અને પહેલો મોબાઈલ નંબર</b> એક જ વાર ચડશે — પેમેન્ટ પછી તેમાં ફેરફાર નહીં થાય.<br><br>
+        જો ફેરફાર કરવો હોય તો <b>બીજું પેકેજ</b> લેવું પડશે. (બીજો નંબર અલગથી ઉમેરી શકાશે.)
+      </div>
+      <button class="btn btn-black" style="width:100%" onclick="closeTouchWarn()">✅ હું સમજી ગયો / આગળ વધો</button>
+    </div>
+  </div>
+</body></html>`;
       const blob = new Blob([html], { type: 'text/html' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'shahi-live-3d-kankotri.html'; a.click();
@@ -1423,6 +1592,435 @@
     renderPassport();
     renderDoc();
     renderResume();
+
+    // ========== WATCHDOG (3-DAY EDIT WINDOW + LOCK + SIREN ALERT) ==========
+    const BIO_LOCK_KEY = 'ssh_bio_lock_v1';
+    const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+    let isLifetimeActive = false;
+    let bioLock = null;
+    let sirenInterval = null;
+    let audioCtxSiren = null;
+
+    function simpleHash(str) {
+      let h = 2166136261;
+      const s = String(str || '');
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function playSiren() {
+      stopSiren();
+      try {
+        audioCtxSiren = new (window.AudioContext || window.webkitAudioContext)();
+        const beep = () => {
+          if (!audioCtxSiren) return;
+          const osc = audioCtxSiren.createOscillator();
+          const gain = audioCtxSiren.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(880, audioCtxSiren.currentTime);
+          osc.frequency.linearRampToValueAtTime(520, audioCtxSiren.currentTime + 0.35);
+          gain.gain.setValueAtTime(0.14, audioCtxSiren.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtxSiren.currentTime + 0.38);
+          osc.connect(gain);
+          gain.connect(audioCtxSiren.destination);
+          osc.start();
+          osc.stop(audioCtxSiren.currentTime + 0.4);
+        };
+        beep();
+        sirenInterval = setInterval(beep, 450);
+      } catch (e) {}
+    }
+
+    function stopSiren() {
+      if (sirenInterval) { clearInterval(sirenInterval); sirenInterval = null; }
+      if (audioCtxSiren) { try { audioCtxSiren.close(); } catch (e) {} audioCtxSiren = null; }
+      const m = document.getElementById('siren-modal');
+      if (m) m.classList.remove('active');
+    }
+
+    function triggerSirenWarning(title, msg) {
+      document.getElementById('siren-title').textContent = title;
+      document.getElementById('siren-msg').textContent = msg;
+      document.getElementById('siren-modal').classList.add('active');
+      playSiren();
+    }
+
+    function saveBioLock() {
+      const now = Date.now();
+      bioLock = {
+        name: document.getElementById('b-name').value.trim(),
+        phone: document.getElementById('b-phone').value.trim(),
+        photoHash: bioPhoto ? simpleHash(bioPhoto.slice(0, 2000) + bioPhoto.length) : 'NO_PHOTO',
+        unlockedAt: now,
+        expiresAt: now + THREE_DAYS_MS
+      };
+      try { localStorage.setItem(BIO_LOCK_KEY, JSON.stringify(bioLock)); } catch (e) {}
+      updateBioLockBanner();
+    }
+
+    function loadBioLock() {
+      try {
+        const raw = localStorage.getItem(BIO_LOCK_KEY);
+        if (raw) {
+          bioLock = JSON.parse(raw);
+          if (bioLock && Date.now() <= bioLock.expiresAt) {
+            unlocked.biodata = true;
+            document.getElementById('wrap-biodata').classList.add('unlocked');
+          }
+          updateBioLockBanner();
+        }
+      } catch (e) {}
+    }
+
+    function isBioExpired() {
+      return bioLock && Date.now() > bioLock.expiresAt;
+    }
+
+    function updateBioLockBanner() {
+      const bar = document.getElementById('bio-lock-status');
+      if (!bar) return;
+      if (isLifetimeActive) {
+        bar.style.display = 'block';
+        bar.classList.remove('expired');
+        bar.innerHTML = '👑 <b>લાઇફટાઇમ પાસ એક્ટિવ:</b> નામ, મોબાઈલ કે ફોટો ગમે ત્યારે બદલી શકો છો (કોઈ લૉક નથી).';
+        return;
+      }
+      if (!bioLock) { bar.style.display = 'none'; return; }
+      const diff = bioLock.expiresAt - Date.now();
+      bar.style.display = 'block';
+      if (diff <= 0) {
+        bar.classList.add('expired');
+        bar.innerHTML = '🚨 <b>3 દિવસની એડિટ વેલિડિટી પૂરી થઈ ગઈ છે!</b> હવે સુધારા કરવા માટે નવું પેમેન્ટ અથવા ₹149 લાઇફટાઇમ પાસ લો.';
+      } else {
+        bar.classList.remove('expired');
+        const hrs = Math.ceil(diff / (1000 * 60 * 60));
+        bar.innerHTML = '🔒 <b>3 દિવસ ફ્રી એડિટ ચાલુ (' + hrs + ' કલાક બાકી):</b> થીમ/વિગત બદલી શકાય છે. પણ <b>નામ, મોબાઈલ અને ફોટો લૉક</b> છે.';
+      }
+    }
+
+    function checkBioWatchdog() {
+      if (isLifetimeActive || !bioLock) return true;
+      if (isBioExpired()) {
+        triggerSirenWarning('⏰ સમય મર્યાદા પૂરી!', 'આ બાયોડેટાની ૩ દિવસની ફ્રી એડિટ વેલિડિટી પૂરી થઈ ગઈ છે. નવા સુધારા માટે ₹29 નવું પેમેન્ટ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
+        updateBioLockBanner();
+        return false;
+      }
+      const curName = document.getElementById('b-name').value.trim();
+      const curPhone = document.getElementById('b-phone').value.trim();
+      const curPhotoHash = bioPhoto ? simpleHash(bioPhoto.slice(0, 2000) + bioPhoto.length) : 'NO_PHOTO';
+      if (curName !== bioLock.name) {
+        document.getElementById('b-name').value = bioLock.name;
+        triggerSirenWarning('🚨 ચેતવણી: નામ બદલી ન શકાય!', 'એક પેકેજમાં માત્ર એ જ વ્યક્તિનો બાયોડેટા એડિટ કરી શકાય. નામ બદલવા માટે નવું પેમેન્ટ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
+        return false;
+      }
+      if (curPhone !== bioLock.phone) {
+        document.getElementById('b-phone').value = bioLock.phone;
+        triggerSirenWarning('🚨 ચેતવણી: મોબાઈલ નંબર બદલી ન શકાય!', 'આ બાયોડેટા સાથે મોબાઈલ નંબર લૉક છે. નવો નંબર નાખવા માટે નવું પેમેન્ટ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
+        return false;
+      }
+      if (curPhotoHash !== bioLock.photoHash) {
+        triggerSirenWarning('🚨 ચેતવણી: ફોટો બદલી ન શકાય!', 'એક જ પેકેજમાં માત્ર એ જ ફોટામાં ઝૂમ/પોઝિશન સુધારી શકાય. નવો ફોટો મૂકવા નવું પેમેન્ટ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
+        return false;
+      }
+      return true;
+    }
+
+    // Wrap unlockTool, unlockLifetime, renderBio, loadPhoto with Watchdog
+    const _origUnlockTool = unlockTool;
+    unlockTool = function(tool, price) {
+      _origUnlockTool(tool, price);
+      if (tool === 'biodata') saveBioLock();
+    };
+    const _origUnlockLifetime = unlockLifetime;
+    unlockLifetime = function() {
+      isLifetimeActive = true;
+      _origUnlockLifetime();
+      updateBioLockBanner();
+    };
+    const _origRenderBio = renderBio;
+    renderBio = function() {
+      if (!checkBioWatchdog()) {
+        _origRenderBio();
+        return;
+      }
+      _origRenderBio();
+    };
+    const _origLoadPhoto = loadPhoto;
+    loadPhoto = function(e, target) {
+      if (target === 'bio' && bioLock && !isLifetimeActive) {
+        e.target.value = '';
+        triggerSirenWarning('🚨 ચેતવણી: ફોટો બદલી ન શકાય!', 'પેમેન્ટ થઈ ગયેલા બાયોડેટામાં નવો ફોટો અપલોડ કરવાની મંજૂરી નથી. એ જ ફોટાનું ઝૂમ/પોઝિશન બદલી શકો છો.');
+        return;
+      }
+      _origLoadPhoto(e, target);
+    };
+    loadBioLock();
+
+
+    // ========== v7 STRICT NOTICE POPUP + 2ND PHONE ADD ==========
+    let touchedWarn = { name: false, phone: false, photo: false };
+
+    function showTouchWarn(msg) {
+      if (isLifetimeActive) return;
+      if (msg) document.getElementById('touch-warn-msg').innerHTML = msg;
+      document.getElementById('touch-warn-modal').classList.add('active');
+    }
+    function closeTouchWarn() {
+      document.getElementById('touch-warn-modal').classList.remove('active');
+    }
+
+    function toggleSecondPhone() {
+      const wrap = document.getElementById('b-phone2-wrap');
+      wrap.classList.remove('hidden');
+      document.getElementById('b-phone2').focus();
+    }
+    function clearSecondPhone() {
+      document.getElementById('b-phone2').value = '';
+      document.getElementById('b-phone2-wrap').classList.add('hidden');
+      renderBio();
+    }
+
+    function bindStrictTouchPopups() {
+      const nameEl = document.getElementById('b-name');
+      const phoneEl = document.getElementById('b-phone');
+      const photoEl = document.querySelector('#bio-pane-photo input[type="file"]');
+
+      if (nameEl) {
+        nameEl.addEventListener('focus', () => {
+          if (bioLock && !isLifetimeActive) {
+            nameEl.blur();
+            triggerSirenWarning('🚨 ચેતવણી: નામ લૉક છે!', 'નામ એક જ વાર ચડે છે, હવે તેમાં ફેરફાર નહીં થાય. ફેરફાર કરવા માટે બીજું પેકેજ લો.');
+            return;
+          }
+          if (!touchedWarn.name) {
+            touchedWarn.name = true;
+            showTouchWarn('<b>નામ, ફોટો અને પહેલો મોબાઈલ નંબર</b> એક જ વાર ચડશે — પેમેન્ટ પછી તેમાં ફેરફાર નહીં થાય.<br><br>નામ ધ્યાનથી સાચું લખજો. ફેરફાર કરવો હોય તો બીજું પેકેજ લેવું પડશે.');
+          }
+        });
+      }
+
+      if (phoneEl) {
+        phoneEl.addEventListener('focus', () => {
+          if (bioLock && !isLifetimeActive) {
+            phoneEl.blur();
+            triggerSirenWarning('🚨 ચેતવણી: પહેલો નંબર લૉક છે!', 'પહેલો મોબાઈલ નંબર બદલી નહીં શકાય. બીજો નંબર ઉમેરવા માટે ઉપરના "+ બીજો નંબર" બટન પર ક્લિક કરો.');
+            return;
+          }
+          if (!touchedWarn.phone) {
+            touchedWarn.phone = true;
+            showTouchWarn('આ <b>પહેલો મોબાઈલ નંબર</b> પેમેન્ટ પછી લૉક થઈ જશે અને બદલી નહીં શકાય.<br><br>જો પછી બીજો નંબર ઉમેરવો હોય તો <b>+ બીજો નંબર</b> બટનથી એડ કરી શકશો.');
+          }
+        });
+      }
+
+      if (photoEl) {
+        photoEl.addEventListener('click', (e) => {
+          if (bioLock && !isLifetimeActive) {
+            e.preventDefault();
+            triggerSirenWarning('🚨 ચેતવણી: ફોટો લૉક છે!', 'ફોટો એક જ વાર ચડે છે. નવો ફોટો મૂકવા માટે બીજું પેકેજ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
+            return;
+          }
+          if (!touchedWarn.photo) {
+            touchedWarn.photo = true;
+            showTouchWarn('<b>ફોટો</b> એક જ વાર ચડશે — પેમેન્ટ પછી નવો ફોટો બદલી નહીં શકાય (ફક્ત એ જ ફોટાનું ઝૂમ/પોઝિશન સુધારી શકાશે).<br><br>ફોટો બદલવા માટે બીજું પેકેજ લેવું પડશે.');
+          }
+        });
+      }
+    }
+
+    // Visually mark locked primary phone badge when bioLock is active
+    const _origUpdateBannerV7 = updateBioLockBanner;
+    updateBioLockBanner = function() {
+      _origUpdateBannerV7();
+      const tag = document.getElementById('lbl-phone-lock');
+      if (tag) {
+        tag.innerHTML = (bioLock && !isLifetimeActive) ? '<span class="locked-tag">🔒 LOCKED</span>' : '';
+      }
+    };
+
+    bindStrictTouchPopups();
+    updateBioLockBanner();
+
+
+    // ========== v8 FACE MATCHING (face-api.js) + 3x PHOTO CHANGE LIMIT ==========
+    const MAX_PHOTO_CHANGES = 3;
+    const FACE_MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model';
+    let faceModelsLoaded = false;
+
+    function setFaceStatus(type, msg) {
+      const el = document.getElementById('face-status-msg');
+      if (!el) return;
+      el.className = 'face-status ' + type;
+      el.textContent = msg;
+    }
+
+    async function ensureFaceModels() {
+      if (faceModelsLoaded) return true;
+      if (typeof faceapi === 'undefined') {
+        setFaceStatus('err', '⚠️ Face AI લાઇબ્રેરી લોડ નથી થઈ. ઇન્ટરનેટ ચેક કરો.');
+        return false;
+      }
+      try {
+        setFaceStatus('loading', '⏳ ચહેરો સ્કેન કરવા AI મોડલ લોડ થઈ રહ્યું છે...');
+        await Promise.all([
+          faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_URL),
+          faceapi.nets.faceLandmark68TinyNet.loadFromUri(FACE_MODEL_URL),
+          faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODEL_URL)
+        ]);
+        faceModelsLoaded = true;
+        return true;
+      } catch (e) {
+        setFaceStatus('err', '⚠️ AI મોડલ લોડ કરવામાં મુશ્કેલી આવી. ઇન્ટરનેટ ચેક કરો.');
+        return false;
+      }
+    }
+
+    async function getFaceDescriptorFromDataUrl(dataUrl) {
+      const ok = await ensureFaceModels();
+      if (!ok) return null;
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = async () => {
+          try {
+            const det = await faceapi
+              .detectSingleFace(img, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 }))
+              .withFaceLandmarks(true)
+              .withFaceDescriptor();
+            if (!det) {
+              setFaceStatus('err', '⚠️ ફોટામાં સ્પષ્ટ ચહેરો દેખાતો નથી. સીધો અને ચોખ્ખો ફોટો મૂકો.');
+              resolve(null);
+            } else {
+              resolve(Array.from(det.descriptor));
+            }
+          } catch (err) {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      });
+    }
+
+    function euclideanDist(a, b) {
+      let sum = 0;
+      for (let i = 0; i < a.length; i++) {
+        const d = a[i] - b[i];
+        sum += d * d;
+      }
+      return Math.sqrt(sum);
+    }
+
+    // Override saveBioLock to also store faceDescriptor & photoChanges count
+    const _v7SaveBioLock = saveBioLock;
+    saveBioLock = async function() {
+      await _v7SaveBioLock();
+      if (bioLock) {
+        bioLock.photoChanges = 0;
+        bioLock.maxPhotoChanges = MAX_PHOTO_CHANGES;
+        if (bioPhoto) {
+          const desc = await getFaceDescriptorFromDataUrl(bioPhoto);
+          if (desc) {
+            bioLock.faceDescriptor = desc;
+            setFaceStatus('ok', '✅ ચહેરો લૉક થઈ ગયો છે (3 વાર એ જ ચહેરાનો ફોટો બદલી શકશો).');
+          }
+        }
+        try { localStorage.setItem(BIO_LOCK_KEY, JSON.stringify(bioLock)); } catch (e) {}
+        updateBioLockBanner();
+      }
+    };
+
+    // Override updateBioLockBanner to show remaining photo changes
+    const _v7UpdateBanner = updateBioLockBanner;
+    updateBioLockBanner = function() {
+      _v7UpdateBanner();
+      const bar = document.getElementById('bio-lock-status');
+      if (bar && bioLock && !isLifetimeActive && !isBioExpired()) {
+        const used = bioLock.photoChanges || 0;
+        const left = Math.max(0, MAX_PHOTO_CHANGES - used);
+        const hrs = Math.ceil((bioLock.expiresAt - Date.now()) / (1000 * 60 * 60));
+        bar.innerHTML = '🔒 <b>3 દિવસ ફ્રી એડિટ (' + hrs + ' કલાક બાકી)</b> • ફોટો બદલવાના ચાન્સ બાકી: <b>' + left + '/' + MAX_PHOTO_CHANGES + '</b> (ફક્ત એ જ ચહેરો)';
+      }
+    };
+
+    // Allow face-matched photo replacement up to 3 times inside loadPhoto
+    loadPhoto = function(e, target) {
+      if (target !== 'bio' || !bioLock || isLifetimeActive) {
+        _origLoadPhoto(e, target);
+        return;
+      }
+      if (isBioExpired()) {
+        e.target.value = '';
+        triggerSirenWarning('⏰ સમય મર્યાદા પૂરી!', 'આ બાયોડેટાની ૩ દિવસની ફ્રી એડિટ વેલિડિટી પૂરી થઈ ગઈ છે.');
+        return;
+      }
+      const used = bioLock.photoChanges || 0;
+      if (used >= MAX_PHOTO_CHANGES) {
+        e.target.value = '';
+        triggerSirenWarning('🚨 ફોટો બદલવાની લિમિટ પૂરી!', 'તમે ૩ માંથી ૩ વાર ફોટો બદલી લીધો છે. વધુ ફેરફાર માટે નવું પેકેજ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
+        return;
+      }
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const newDataUrl = reader.result;
+        if (bioLock.faceDescriptor && bioLock.faceDescriptor.length === 128) {
+          setFaceStatus('loading', '🔍 નવો ફોટો મૂળ ચહેરા સાથે મેચ થઈ રહ્યો છે...');
+          const newDesc = await getFaceDescriptorFromDataUrl(newDataUrl);
+          if (!newDesc) {
+            e.target.value = '';
+            return;
+          }
+          const dist = euclideanDist(bioLock.faceDescriptor, newDesc);
+          // Threshold ~0.58 works well for same person across lighting/angles
+          if (dist > 0.58) {
+            e.target.value = '';
+            setFaceStatus('err', '🚨 ચહેરો મેચ ન થયો! બીજી વ્યક્તિનો ફોટો અપલોડ નહીં થાય.');
+            triggerSirenWarning('🚨 ચેતવણી: બીજો ચહેરો પકડાયો!', 'નવો ફોટો મૂળ વ્યક્તિના ચહેરા સાથે મેચ થતો નથી. બીજી વ્યક્તિ માટે નવું પેકેજ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
+            return;
+          }
+          bioLock.photoChanges = used + 1;
+          bioLock.photoHash = simpleHash(newDataUrl.slice(0, 2000) + newDataUrl.length);
+          try { localStorage.setItem(BIO_LOCK_KEY, JSON.stringify(bioLock)); } catch (err) {}
+          bioPhoto = newDataUrl;
+          setFaceStatus('ok', '✅ ચહેરો મેચ થઈ ગયો! નવો ફોટો અપડેટ થયો (' + (MAX_PHOTO_CHANGES - bioLock.photoChanges) + ' ચાન્સ બાકી).');
+          updateBioLockBanner();
+          renderBio();
+        } else {
+          // If original lock had no descriptor, allow up to 3 changes and lock the new face descriptor
+          bioLock.photoChanges = used + 1;
+          bioLock.photoHash = simpleHash(newDataUrl.slice(0, 2000) + newDataUrl.length);
+          const desc = await getFaceDescriptorFromDataUrl(newDataUrl);
+          if (desc) bioLock.faceDescriptor = desc;
+          try { localStorage.setItem(BIO_LOCK_KEY, JSON.stringify(bioLock)); } catch (err) {}
+          bioPhoto = newDataUrl;
+          setFaceStatus('ok', '✅ ફોટો અપડેટ થયો (' + (MAX_PHOTO_CHANGES - bioLock.photoChanges) + ' ચાન્સ બાકી).');
+          updateBioLockBanner();
+          renderBio();
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    // Re-bind photo input click so it allows clicking when changes remain
+    const photoInputV8 = document.querySelector('#bio-pane-photo input[type="file"]');
+    if (photoInputV8) {
+      const clone = photoInputV8.cloneNode(true);
+      photoInputV8.parentNode.replaceChild(clone, photoInputV8);
+      clone.addEventListener('change', (ev) => loadPhoto(ev, 'bio'));
+      clone.addEventListener('click', (ev) => {
+        if (bioLock && !isLifetimeActive && (bioLock.photoChanges || 0) >= MAX_PHOTO_CHANGES) {
+          ev.preventDefault();
+          triggerSirenWarning('🚨 ફોટો બદલવાની લિમિટ પૂરી!', 'તમે ૩ વાર ફોટો બદલી લીધો છે. વધુ ફેરફાર માટે નવું પેકેજ લો.');
+        }
+      });
+    }
+    updateBioLockBanner();
+
   </script>
 </body>
 </html>

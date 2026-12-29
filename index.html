@@ -662,6 +662,45 @@
     .face-status.loading { display: block; background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
     .face-status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
 
+  
+    /* v10 Perfect Photo Frame & Download Fix */
+    .bio-photo-box {
+      width: 96px !important;
+      height: 118px !important;
+      flex-shrink: 0;
+      overflow: hidden;
+      background-color: #f3f4f6;
+      background-size: cover;
+      background-position: center 25%;
+      background-repeat: no-repeat;
+    }
+    .bio-photo-box.shape-circle { width: 100px !important; height: 100px !important; border-radius: 50%; }
+    .bio-photo-box.shape-rounded { border-radius: 12px; }
+    .bio-photo-box.shape-arch { border-radius: 50px 50px 8px 8px; }
+    .bio-photo-box.shape-square { border-radius: 2px; }
+    .bio-photo-box img { width: 100%; height: 100%; display: block; }
+    /* Force clean A4 proportions when capturing for PNG/PDF */
+    .capture-mode {
+      width: 680px !important;
+      max-width: 680px !important;
+      min-width: 680px !important;
+      font-size: 14px !important;
+    }
+    .capture-mode .bio-hero-row {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: flex-start !important;
+    }
+    .capture-mode .bio-photo-box {
+      width: 132px !important;
+      height: 162px !important;
+    }
+    .capture-mode .bio-photo-box.shape-circle {
+      width: 136px !important;
+      height: 136px !important;
+    }
+
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 </head>
@@ -741,8 +780,9 @@
             🎙️ માઇક બટન દબાવી ગુજરાતીમાં બોલીને પણ વિગત ભરી શકો છો.
           </div>
           <div class="strict-lock-notice">
-            ⚠️ <b>ખાસ ચેતવણી:</b> નામ, ફોટો અને પહેલો મોબાઈલ નંબર <b>એક જ વાર ચડશે</b>, પછી તેમાં ફેરફાર નહીં થાય. ફેરફાર કરવો હોય તો <b>બીજું પેકેજ</b> લેવું પડશે.<br>
-            ➕ બીજો મોબાઈલ નંબર ઉમેરવો હોય તો <b>+ બીજો નંબર ઉમેરો</b> પર ક્લિક કરીને એડ કરી શકશો (પહેલો નંબર લૉક જ રહેશે).
+            ⚠️ <b>ખાસ ચેતવણી (એકસમાન નિયમ):</b><br>
+            • <b>નામ</b> અને <b>પહેલો મોબાઈલ નંબર</b> એક જ વાર ચડશે, પેમેન્ટ પછી તેમાં ફેરફાર નહીં થાય. (+ બીજો નંબર ઉમેરી શકશો).<br>
+            • <b>ફોટો (Face Lock):</b> ૩ દિવસમાં એ જ વ્યક્તિના <b>વધુમાં વધુ ૩ અલગ-અલગ ફોટા</b> બદલી શકશો. બીજી વ્યક્તિનો ચહેરો નહીં ચાલે (ફેરફાર માટે નવું પેકેજ લેવું પડશે).
           </div>
           <div class="sec-head"><span>૧. વ્યક્તિગત વિગત</span></div>
           <div class="row2">
@@ -803,8 +843,9 @@
 
         <div id="bio-pane-photo" class="hidden">
           <div class="strict-lock-notice">
-            ⚠️ <b>ફેસ-મેચ સિક્યુરિટી (Face Lock):</b> તમે ૩ દિવસમાં એ જ વ્યક્તિના <b>વધુમાં વધુ ૩ અલગ-અલગ ફોટા</b> બદલી શકશો.<br>
-            🚨 જો <b>બીજી કોઈ વ્યક્તિનો ચહેરો</b> અપલોડ કરશો તો લાલ ચેતવણી અને સાયરન વાગશે!
+            ⚠️ <b>ખાસ ચેતવણી (એકસમાન નિયમ):</b><br>
+            • <b>નામ</b> અને <b>પહેલો મોબાઈલ નંબર</b> એક જ વાર ચડશે, પેમેન્ટ પછી તેમાં ફેરફાર નહીં થાય. (+ બીજો નંબર ઉમેરી શકશો).<br>
+            • <b>ફોટો (Face Lock):</b> ૩ દિવસમાં એ જ વ્યક્તિના <b>વધુમાં વધુ ૩ અલગ-અલગ ફોટા</b> બદલી શકશો. બીજી વ્યક્તિનો ચહેરો નહીં ચાલે (ફેરફાર માટે નવું પેકેજ લેવું પડશે).
           </div>
           <div id="face-status-msg" class="face-status"></div>
           <div class="sec-head"><span>ફોટો & ફ્રેમ સ્ટુડિયો</span></div>
@@ -1571,8 +1612,7 @@
       <div class="popup-icon">⚠️</div>
       <div class="popup-title">મહત્વની ચેતવણી!</div>
       <div class="popup-msg" id="touch-warn-msg">
-        <b>નામ, ફોટો અને પહેલો મોબાઈલ નંબર</b> એક જ વાર ચડશે — પેમેન્ટ પછી તેમાં ફેરફાર નહીં થાય.<br><br>
-        જો ફેરફાર કરવો હોય તો <b>બીજું પેકેજ</b> લેવું પડશે. (બીજો નંબર અલગથી ઉમેરી શકાશે.)
+        <b>નામ અને પહેલો મોબાઈલ નંબર</b> એક જ વાર ચડશે (બીજો નંબર અલગથી ઉમેરી શકાશે).<br><br><b>ફોટો:</b> ૩ દિવસમાં એ જ વ્યક્તિના વધુમાં વધુ <b>૩ ફોટા</b> બદલી શકાશે; બીજી વ્યક્તિનો ચહેરો નહીં ચાલે.
       </div>
       <button class="btn btn-black" style="width:100%" onclick="closeTouchWarn()">✅ હું સમજી ગયો / આગળ વધો</button>
     </div>
@@ -1825,7 +1865,7 @@
           }
           if (!touchedWarn.photo) {
             touchedWarn.photo = true;
-            showTouchWarn('<b>ફોટો</b> એક જ વાર ચડશે — પેમેન્ટ પછી નવો ફોટો બદલી નહીં શકાય (ફક્ત એ જ ફોટાનું ઝૂમ/પોઝિશન સુધારી શકાશે).<br><br>ફોટો બદલવા માટે બીજું પેકેજ લેવું પડશે.');
+            showTouchWarn('<b>ફોટો (Face Lock):</b> ૩ દિવસમાં એ જ વ્યક્તિના વધુમાં વધુ <b>૩ અલગ-અલગ ફોટા</b> બદલી શકાશે.<br><br>જો બીજી કોઈ વ્યક્તિનો ચહેરો અપલોડ કરશો તો સાયરન વાગશે અને ફોટો રિજેક્ટ થશે.');
           }
         });
       }
@@ -2123,6 +2163,118 @@
       } catch (err) {
         setFaceStatus('err', '⚠️ ફોટો અપલોડ કરવામાં મુશ્કેલી આવી.');
       }
+    };
+
+
+    // ========== v10 PERFECT PHOTO FIX (PREVIEW + DOWNLOAD) & A4 PROPORTIONS ==========
+    let bioPhotoCropped = '';
+    let _cropCacheKey = '';
+
+    function cropPhotoForBiodata(dataUrl, zoomPct, posPct, shape) {
+      return new Promise((resolve) => {
+        if (!dataUrl) { resolve(''); return; }
+        const img = new Image();
+        img.onload = () => {
+          const isCircle = (shape === 'circle');
+          const outW = isCircle ? 400 : 380;
+          const outH = isCircle ? 400 : 466;
+          const canvas = document.createElement('canvas');
+          canvas.width = outW;
+          canvas.height = outH;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, outW, outH);
+
+          const scaleBase = Math.max(outW / img.width, outH / img.height);
+          const scale = scaleBase * (zoomPct / 100);
+          const drawW = img.width * scale;
+          const drawH = img.height * scale;
+          const dx = (outW - drawW) / 2;
+          const extraH = Math.max(0, drawH - outH);
+          const dy = -extraH * (posPct / 100);
+
+          ctx.drawImage(img, dx, dy, drawW, drawH);
+          resolve(canvas.toDataURL('image/jpeg', 0.94));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    // Override renderBio so photo ALWAYS displays reliably in BOTH preview and html2canvas download
+    const _v9RenderBio = renderBio;
+    renderBio = function() {
+      _v9RenderBio();
+      const box = document.querySelector('#out-biodata .bio-photo-box');
+      if (box && bioPhoto) {
+        const zoom = Number(document.getElementById('b-zoom').value || 100);
+        const pos = Number(document.getElementById('b-pos').value || 25);
+        const shape = bioState.photoShape || 'arch';
+        // Immediately show using CSS background-image as instant preview
+        box.style.backgroundImage = 'url("' + bioPhoto + '")';
+        box.style.backgroundSize = (zoom > 100 ? (zoom + '%') : 'cover');
+        box.style.backgroundPosition = 'center ' + pos + '%';
+        const key = bioPhoto.length + '|' + zoom + '|' + pos + '|' + shape;
+        if (bioPhotoCropped && _cropCacheKey === key) {
+          box.innerHTML = '<img src="' + bioPhotoCropped + '" alt="photo" />';
+        } else {
+          cropPhotoForBiodata(bioPhoto, zoom, pos, shape).then((cropped) => {
+            bioPhotoCropped = cropped;
+            _cropCacheKey = key;
+            const curBox = document.querySelector('#out-biodata .bio-photo-box');
+            if (curBox && cropped) {
+              curBox.style.backgroundImage = 'none';
+              curBox.innerHTML = '<img src="' + cropped + '" alt="photo" />';
+            }
+          });
+        }
+      }
+    };
+
+    // Fix downloadPNG & downloadPDF so exported Biodata is clean A4 width (never tall & narrow!)
+    downloadPNG = async function(elId, filename, tool) {
+      if (!unlocked[tool]) { alert('પહેલા સિંગલ અનલોક અથવા ₹149 લાઇફટાઇમ પાસ (Demo) પર ક્લિક કરો.'); return; }
+      const target = document.getElementById(elId);
+      const isBio = (elId === 'out-biodata');
+      if (isBio && bioPhoto) {
+        const zoom = Number(document.getElementById('b-zoom').value || 100);
+        const pos = Number(document.getElementById('b-pos').value || 25);
+        bioPhotoCropped = await cropPhotoForBiodata(bioPhoto, zoom, pos, bioState.photoShape || 'arch');
+        const box = target.querySelector('.bio-photo-box');
+        if (box) { box.style.backgroundImage = 'none'; box.innerHTML = '<img src="' + bioPhotoCropped + '" alt="photo" />'; }
+      }
+      if (isBio) target.classList.add('capture-mode');
+      await new Promise(r => setTimeout(r, 120));
+      const canvas = await html2canvas(target, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+      if (isBio) target.classList.remove('capture-mode');
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    };
+
+    downloadPDF = async function(elId, filename, tool) {
+      if (!unlocked[tool]) { alert('પહેલા સિંગલ અનલોક અથવા ₹149 લાઇફટાઇમ પાસ (Demo) પર ક્લિક કરો.'); return; }
+      const target = document.getElementById(elId);
+      const isBio = (elId === 'out-biodata');
+      if (isBio && bioPhoto) {
+        const zoom = Number(document.getElementById('b-zoom').value || 100);
+        const pos = Number(document.getElementById('b-pos').value || 25);
+        bioPhotoCropped = await cropPhotoForBiodata(bioPhoto, zoom, pos, bioState.photoShape || 'arch');
+        const box = target.querySelector('.bio-photo-box');
+        if (box) { box.style.backgroundImage = 'none'; box.innerHTML = '<img src="' + bioPhotoCropped + '" alt="photo" />'; }
+      }
+      if (isBio) target.classList.add('capture-mode');
+      await new Promise(r => setTimeout(r, 120));
+      const canvas = await html2canvas(target, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+      if (isBio) target.classList.remove('capture-mode');
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight(), m = 10;
+      let w = pageW - m * 2, h = (canvas.height * w) / canvas.width;
+      if (h > pageH - m * 2) { h = pageH - m * 2; w = (canvas.width * h) / canvas.height; }
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', (pageW - w) / 2, m, w, h);
+      pdf.save(filename);
     };
 
   </script>

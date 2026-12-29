@@ -2,7 +2,7 @@
 <html lang="gu">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Seva Hub — પ્રીમિયમ ડિજિટલ સ્ટુડિયો</title>
   <meta name="theme-color" content="#4f46e5" />
   <link rel="manifest" href="manifest.json" />
@@ -703,6 +703,23 @@
 
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<style id="premium">
+:root{--accent:#3b1d6e;--gold:#c98a12;--border:#e6e1ee}
+html,body{background:#f6f4fa}
+.topbar{background:#2a1253;border-bottom:3px solid var(--gold);box-shadow:0 6px 20px rgba(42,18,83,.22);padding:12px 14px}
+.brand h1{font-size:18px}
+.lang-btn.active{background:#f4c04f!important;color:#2a1253!important}
+.tabs{scroll-behavior:smooth;scrollbar-width:none}
+input:not([type=range]):not([type=file]):not([type=color]),select,textarea{font-size:16px!important;border-radius:10px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+button{min-height:36px;transition:transform .1s,filter .15s}
+button:hover{filter:brightness(1.06)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+.btn-indigo{background:#3b1d6e!important}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a1253;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:9999;display:none;width:max-content;max-width:90%}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -1761,7 +1778,7 @@
         triggerSirenWarning('🚨 ચેતવણી: મોબાઈલ નંબર બદલી ન શકાય!', 'આ બાયોડેટા સાથે મોબાઈલ નંબર લૉક છે. નવો નંબર નાખવા માટે નવું પેમેન્ટ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
         return false;
       }
-      if (curPhotoHash !== bioLock.photoHash) {
+      if (bioPhoto && curPhotoHash !== bioLock.photoHash) {
         triggerSirenWarning('🚨 ચેતવણી: ફોટો બદલી ન શકાય!', 'એક જ પેકેજમાં માત્ર એ જ ફોટામાં ઝૂમ/પોઝિશન સુધારી શકાય. નવો ફોટો મૂકવા નવું પેમેન્ટ અથવા ₹149 લાઇફટાઇમ પાસ લો.');
         return false;
       }
@@ -2278,5 +2295,41 @@
     };
 
   </script>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id), DK='ssh_draft_v1', LK='ssh_lifetime';
+ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+ const set=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+ let tt; const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)};
+ // લાઉડ સાયરનના બદલે હળવું વાઇબ્રેશન
+ playSiren=function(){ if(navigator.vibrate) navigator.vibrate(120); };
+ const fields=()=>[...document.querySelectorAll('input[id],select[id],textarea[id]')].filter(e=>e.type!=='file');
+ let d={}; try{d=JSON.parse(get(DK)||'{}')}catch(e){}
+ fields().forEach(e=>{ if(d.f && e.id in d.f){ if(e.type==='checkbox') e.checked=d.f[e.id]; else e.value=d.f[e.id]; }});
+ if(d.bio) bioPhoto=d.bio; if(d.pp) ppPhoto=d.pp; if(d.kan) kanPhoto=d.kan;
+ if(bioLock && !isLifetimeActive && Date.now()<=bioLock.expiresAt){ $('b-name').value=bioLock.name; $('b-phone').value=bioLock.phone; }
+ if(get(LK)==='1'){ const a=window.alert; window.alert=()=>{}; unlockLifetime(); window.alert=a; }
+ const life=unlockLifetime; unlockLifetime=function(){ life(); set(LK,'1'); };
+ [renderBio,renderKankotri,renderPassport,renderDoc,renderResume].forEach(f=>{try{f()}catch(e){console.error(e)}});
+ function save(){
+  const f={}; fields().forEach(e=>f[e.id]=e.type==='checkbox'?e.checked:e.value);
+  if(!set(DK,JSON.stringify({f,bio:bioPhoto,pp:ppPhoto,kan:kanPhoto}))) set(DK,JSON.stringify({f}));
+ }
+ let st; const later=()=>{clearTimeout(st);st=setTimeout(save,600)};
+ document.addEventListener('input',later); document.addEventListener('change',()=>setTimeout(later,1200));
+ addEventListener('pagehide',save);
+ function guard(fn){ let busy=false; return async function(...a){
+  if(busy) return;
+  if(!window.html2canvas || (fn.pdf && !window.jspdf)){ toast('ડાઉનલોડ માટે એક વાર ઇન્ટરનેટ ચાલુ કરીને પેજ ફરી ખોલો.'); return; }
+  busy=true; if(unlocked[a[2]]) toast('ફાઇલ તૈયાર થઈ રહી છે…');
+  try{ await fn.apply(this,a); }
+  catch(e){ console.error(e); $(a[0]).classList.remove('capture-mode'); toast('ફાઇલ બની નહીં. નાનો ફોટો મૂકીને ફરી પ્રયત્ન કરો.'); }
+  finally{ busy=false; }
+ };}
+ const pdf=downloadPDF; pdf.pdf=true;
+ downloadPNG=guard(downloadPNG); downloadPDF=guard(pdf);
+})();
+</script>
 </body>
 </html>
